@@ -6,7 +6,7 @@ on: workflow_dispatch # alleen handmatig; GEEN pull_request-triggers (publieke r
 permissions: {}
 jobs:
   upload:
-    runs-on: macos-26 # Apple eist sinds 2026 de iOS 26-SDK (Xcode 26+)
+    runs-on: macos-15 # 22 dec: macos-26 bleef 30+ min in de wachtrij; macos-15 heeft ook Xcode 26 (stap hieronder kiest de nieuwste)
     defaults: { run: { working-directory: iphone, shell: bash } }
     env:
       KEY_ID: ${{ secrets.ASC_KEY_ID }}
