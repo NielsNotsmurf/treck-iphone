@@ -1,0 +1,8 @@
+"CFBundleDisplayName" = "TRECK";
+"NSCameraUsageDescription" = "TRECK uses the camera to take a photo of your food or fridge.";
+"NSMicrophoneUsageDescription" = "TRECK uses the microphone so you can say what you ate.";
+"NSPhotoLibraryUsageDescription" = "TRECK uses your photos when you pick a photo of your food.";
+"NSFaceIDUsageDescription" = "TRECK uses Face ID to unlock the app when you turn on the app lock.";
+"NSHealthShareUsageDescription" = "TRECK reads your active energy, resting energy and weight from Health to show your daily burn and weight trend.";
+"NSHealthUpdateUsageDescription" = "TRECK does not write anything to Health.";
+"NSBluetoothAlwaysUsageDescription" = "TRECK uses Bluetooth to read your weight from your smart scale.";

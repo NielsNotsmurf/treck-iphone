@@ -1,0 +1,62 @@
+# 24 nov 19b: getekende build naar TestFlight (handmatig: Actions → TestFlight → Run workflow, branch apple).
+# Nodig (GitHub-secrets, zie docs/TESTFLIGHT.md): ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY (.p8-inhoud, rol Admin), APPLE_TEAM_ID.
+# Xcode regelt certificaat en profiel zelf via de API-sleutel. Buildnummer = runnummer + 100 (22 dec: nieuwe repo begon weer bij 1, Apple eist stijgende nummers).
+name: TestFlight
+on: workflow_dispatch # alleen handmatig; GEEN pull_request-triggers (publieke repo)
+permissions: {}
+jobs:
+  upload:
+    runs-on: macos-26 # Apple eist sinds 2026 de iOS 26-SDK (Xcode 26+)
+    defaults: { run: { working-directory: iphone, shell: bash } }
+    env:
+      KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+      TEAM: ${{ secrets.APPLE_TEAM_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nieuwste Xcode kiezen
+        run: |
+          X=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1); sudo xcode-select -s "$X"; xcodebuild -version
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Sleutel klaarzetten
+        env: { ASC_KEY: '${{ secrets.ASC_KEY }}' }
+        run: |
+          for v in ASC_KEY KEY_ID ISSUER TEAM; do [ -n "${!v}" ] || { echo "::error::GitHub-secret voor $v ontbreekt (zie docs/TESTFLIGHT.md)"; exit 1; }; done
+          printf '%s\n' "$ASC_KEY" > "$RUNNER_TEMP/asc.p8"
+      - run: npm ci && npx cap sync ios
+      # 3 dec (akkoord gebruiker): elke run maakt een nieuw Apple Development-certificaat; bij het maximum faalt de build.
+      # Daarom eerst alle ontwikkelcertificaten intrekken (distributie en App Store-versies blijven ongemoeid).
+      - name: Oude ontwikkelcertificaten intrekken
+        run: |
+          ruby -ropenssl -rbase64 -rjson -rnet/http -e '
+            k = OpenSSL::PKey.read(File.read(ENV["RUNNER_TEMP"] + "/asc.p8")); b = ->(s) { Base64.urlsafe_encode64(s, padding: false) }; t = Time.now.to_i
+            si = b.({ alg: "ES256", kid: ENV["KEY_ID"], typ: "JWT" }.to_json) + "." + b.({ iss: ENV["ISSUER"], iat: t, exp: t + 600, aud: "appstoreconnect-v1" }.to_json)
+            raw = OpenSSL::ASN1.decode(k.sign(OpenSSL::Digest::SHA256.new, si)).value.map { |i| i.value.to_s(2).rjust(32, "\0") }.join
+            jwt = si + "." + b.(raw); h = Net::HTTP.new("api.appstoreconnect.apple.com", 443); h.use_ssl = true; auth = { "Authorization" => "Bearer #{jwt}" }
+            r = h.get("/v1/certificates?filter[certificateType]=DEVELOPMENT,IOS_DEVELOPMENT&limit=200", auth)
+            abort "ASC #{r.code}" unless r.code == "200"
+            JSON.parse(r.body)["data"].each { |c| d = h.delete("/v1/certificates/#{c["id"]}", auth); puts "ingetrokken #{c["attributes"]["certificateType"]}: #{d.code}" }'
+      - name: Archiveren (getekend)
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" archive \
+            DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic CURRENT_PROJECT_VERSION=$((${{ github.run_number }} + 100)) \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/asc.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" \
+            | grep -E "error|warning: .*sign|ARCHIVE" | tail -40
+      - name: Uploaden naar TestFlight
+        run: |
+          cat > "$RUNNER_TEMP/export.plist" <<PL
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$TEAM</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PL
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/out" \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/asc.p8" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER" \
+            | grep -E "error|Upload|EXPORT" | tail -40
