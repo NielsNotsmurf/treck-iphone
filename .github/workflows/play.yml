@@ -1,0 +1,25 @@
+# Een al gebouwde release (android-NNN) naar Google Play, alleen handmatig.
+# Secret PLAY_JSON = JSON-sleutel van een serviceaccount met releaserechten voor TRECK.
+name: Play upload
+on:
+  workflow_dispatch: # alleen handmatig; GEEN pull_request-triggers (publieke repo)
+    inputs:
+      tag: { description: 'Release, bv. android-202', required: true }
+      track: { description: 'Track', type: choice, options: [production, internal], default: production }
+permissions:
+  contents: read
+concurrency: { group: play, cancel-in-progress: false }
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - env: { GH_TOKEN: '${{ github.token }}', TAG: '${{ inputs.tag }}' }
+        run: gh release download "$TAG" -p '*.aab' -p '*-mapping.txt' -D dl
+      - env: { PLAY_JSON: '${{ secrets.PLAY_JSON }}', TRACK: '${{ inputs.track }}' }
+        run: |
+          [ -n "$PLAY_JSON" ] || { echo "::error::Secret PLAY_JSON ontbreekt"; exit 1; }
+          node scripts/play-upload.mjs dl/*.aab dl/*-mapping.txt
