@@ -1,0 +1,29 @@
+// Zet een getekende AAB (+ R8-mapping) in Google Play via de Developer API. Geen pakketten van derden (publieke repo, secret).
+// Env: PLAY_JSON (serviceaccount-sleutel), TRACK (production|internal). Gebruik: node scripts/play-upload.mjs app.aab mapping.txt
+import { readFileSync } from 'node:fs';
+import { createSign } from 'node:crypto';
+
+const [aab, mapping] = process.argv.slice(2);
+const sa = JSON.parse(process.env.PLAY_JSON), track = process.env.TRACK || 'internal';
+const b64 = (o) => Buffer.from(JSON.stringify(o)).toString('base64url');
+const now = Math.floor(Date.now() / 1000);
+const head = `${b64({ alg: 'RS256', typ: 'JWT' })}.${b64({ iss: sa.client_email, scope: 'https://www.googleapis.com/auth/androidpublisher', aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 })}`;
+const jwt = `${head}.${createSign('RSA-SHA256').update(head).sign(sa.private_key, 'base64url')}`;
+
+async function call(url, opts) {
+  const r = await fetch(url, opts), t = await r.text();
+  if (!r.ok) throw new Error(`${r.status} ${t.slice(0, 600)}`);
+  return t ? JSON.parse(t) : {};
+}
+const { access_token } = await call('https://oauth2.googleapis.com/token', { method: 'POST', body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: jwt }) });
+const app = 'androidpublisher/v3/applications/nl.nielsscholtes.treck/edits';
+const api = (path, method = 'POST', body, type = 'application/json', upload = '') =>
+  call(`https://androidpublisher.googleapis.com/${upload}${app}${path}`, { method, body, headers: { authorization: `Bearer ${access_token}`, 'content-type': type } });
+const put = (path, file) => api(`${path}?uploadType=media`, 'POST', readFileSync(file), 'application/octet-stream', 'upload/');
+
+const { id } = await api('');
+const { versionCode } = await put(`/${id}/bundles`, aab);
+await put(`/${id}/apks/${versionCode}/deobfuscationFiles/proguard`, mapping);
+await api(`/${id}/tracks/${track}`, 'PUT', JSON.stringify({ releases: [{ versionCodes: [String(versionCode)], status: 'completed' }] }));
+await api(`/${id}:commit`);
+console.log(`Versie ${versionCode} staat in Play, track ${track}`);
