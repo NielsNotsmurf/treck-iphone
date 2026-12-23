@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="14dp" android:background="@drawable/widget_bg">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TRECK"
+        android:textColor="#F2542D" android:textStyle="bold" android:textSize="14sp" />
+    <TextView android:id="@+id/w_num" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="4dp" android:textColor="@color/widget_text" android:textStyle="bold" android:textSize="30sp" android:maxLines="1" />
+    <TextView android:id="@+id/w_lbl" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="@color/widget_muted" android:textSize="13sp" />
+    <ProgressBar android:id="@+id/w_bar" style="@android:style/Widget.ProgressBar.Horizontal"
+        android:layout_width="match_parent" android:layout_height="6dp" android:layout_marginTop="8dp"
+        android:progressTint="#F2542D" android:progressBackgroundTint="#33F2542D" />
+    <TextView android:id="@+id/w_sub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" android:textColor="@color/widget_muted" android:textSize="12sp" android:maxLines="1" />
+</LinearLayout>

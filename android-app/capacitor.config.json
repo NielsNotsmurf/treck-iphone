@@ -1,0 +1,13 @@
+{
+  "appId": "nl.nielsscholtes.treck",
+  "appName": "TRECK",
+  "webDir": "www",
+  "server": {
+    "url": "https://treckfood.app",
+    "allowNavigation": ["treckfood.app", "treck.nielsscholtes91.workers.dev", "*.garmin.com"]
+  },
+  "android": { "backgroundColor": "#0e0e0e" },
+  "plugins": {
+    "SocialLogin": { "providers": { "google": true, "apple": false, "facebook": false, "twitter": false } }
+  }
+}

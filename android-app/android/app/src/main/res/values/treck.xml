@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="treck_bg">#0e0e0e</color>
+    <!-- Health Connect: privacyverklaring bij de toestemmingsvraag -->
+    <string name="health_connect_privacy_policy_url">https://treckfood.app/privacy.html#gezondheid</string>
+</resources>
