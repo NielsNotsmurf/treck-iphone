@@ -3,7 +3,7 @@ name: App Store-pagina
 on:
   workflow_dispatch: # alleen handmatig; GEEN pull_request-triggers (publieke repo)
     inputs:
-      mode: { description: 'Wat', type: choice, options: [check, draft, test], default: check }
+      mode: { description: 'Wat', type: choice, options: [check, draft, test, assets], default: check }
 permissions:
   contents: read
 concurrency: { group: appstore, cancel-in-progress: false }
