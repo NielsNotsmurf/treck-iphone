@@ -1,12 +1,14 @@
-// App Store-pagina. check = alleen lezen; draft = concept-versie met teksten en schermen; test = concept-testpagina (A/B).
+// App Store-pagina. check = alleen lezen; draft = concept-versie met teksten en schermen; test = concept-testpagina (A/B);
+// assets = header en zoekbeeld in de mediabibliotheek zetten.
 // Niets wordt ooit ter review ingediend of live gezet; dat doet de eigenaar.
 import { readFileSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { api, findApp, rel } from './asc.mjs';
 
-const DISPLAY = 'APP_IPHONE_61', VERSION = '1.10', TEST = 'AI-invoer als eerste beeld';
+const DISPLAY = 'APP_IPHONE_61', VERSION = '1.10', TEST = 'Rustig of 3D', OLD_TEST = 'AI-invoer als eerste beeld';
 const MODE = process.env.MODE || 'check';
 const DIR = { 'nl-NL': 'store/screens/nl', 'en-US': 'store/screens/en' };
+const TEST_DIR = { 'nl-NL': 'store/screens-test/nl', 'en-US': 'store/screens-test/en' };
 
 async function upload(setId, path, fileName) {
   const buf = readFileSync(path);
@@ -28,48 +30,81 @@ async function draft(app) {
   const texts = JSON.parse(readFileSync('store/teksten.json', 'utf8'));
   for (const l of (await api('GET', `appStoreVersions/${ver.id}/appStoreVersionLocalizations`)).data) {
     const { locale } = l.attributes;
-    if (texts[locale]) await api('PATCH', `appStoreVersionLocalizations/${l.id}`, { type: 'appStoreVersionLocalizations', id: l.id, attributes: texts[locale] });
+    if (texts[locale]) {
+      const { name, subtitle, ...attributes } = texts[locale]; // naam en ondertitel horen bij appInfo
+      await api('PATCH', `appStoreVersionLocalizations/${l.id}`, { type: 'appStoreVersionLocalizations', id: l.id, attributes });
+    }
     console.log(`${locale}: teksten bijgewerkt`);
     if (!DIR[locale]) continue;
     const set = (await api('GET', `appStoreVersionLocalizations/${l.id}/appScreenshotSets`)).data.find((x) => x.attributes.screenshotDisplayType === DISPLAY);
     if (!set) throw new Error(`geen schermen-set voor ${locale}`);
-    const keep = [];
-    for (const x of (await api('GET', `appScreenshotSets/${set.id}/appScreenshots`)).data) {
-      if (x.attributes.fileName.startsWith('IMG_')) keep.push(x.id); // eigen beelden van de eigenaar blijven vooraan
-      else await api('DELETE', `appScreenshots/${x.id}`);
-    }
-    const ids = [...keep];
-    for (const f of readdirSync(DIR[locale]).sort().slice(0, 10 - keep.length)) ids.push(await upload(set.id, `${DIR[locale]}/${f}`, f));
+    for (const x of (await api('GET', `appScreenshotSets/${set.id}/appScreenshots`)).data) await api('DELETE', `appScreenshots/${x.id}`);
+    const ids = [];
+    for (const f of readdirSync(DIR[locale]).sort()) ids.push(await upload(set.id, `${DIR[locale]}/${f}`, f));
     await order(set.id, ids);
-    console.log(`${locale}: ${ids.length} schermen (${keep.length} eigen behouden)`);
+    console.log(`${locale}: ${ids.length} schermen`);
   }
+  for (const i of (await api('GET', `apps/${app.id}/appInfos`)).data.filter((i) => i.attributes.appStoreState === 'PREPARE_FOR_SUBMISSION'))
+    for (const l of (await api('GET', `appInfos/${i.id}/appInfoLocalizations`)).data) {
+      const { name, subtitle } = texts[l.attributes.locale] || {};
+      if (name) await api('PATCH', `appInfoLocalizations/${l.id}`, { type: 'appInfoLocalizations', id: l.id, attributes: { name, subtitle } });
+    }
 }
 
 async function test(app) {
   const make = async (path, type, attributes, key, parentType, parent) => (await api('POST', path, { type, attributes, relationships: { [key]: rel(parentType, parent) } })).data;
-  let exp = (await api('GET', `apps/${app.id}/appStoreVersionExperimentsV2`)).data.find((e) => e.attributes.name === TEST);
+  const all = (await api('GET', `apps/${app.id}/appStoreVersionExperimentsV2`)).data;
+  const old = all.find((e) => e.attributes.name === OLD_TEST && e.attributes.state === 'PREPARE_FOR_SUBMISSION');
+  if (old) await api('DELETE', `v2/appStoreVersionExperiments/${old.id}`);
+  let exp = all.find((e) => e.attributes.name === TEST);
   if (exp && exp.attributes.state !== 'PREPARE_FOR_SUBMISSION') return console.log(`test loopt al: ${exp.attributes.state}`);
   exp ||= await make('v2/appStoreVersionExperiments', 'appStoreVersionExperiments', { name: TEST, platform: 'IOS', trafficProportion: 50 }, 'app', 'apps', app.id);
   const tr = (await api('GET', `v2/appStoreVersionExperiments/${exp.id}/appStoreVersionExperimentTreatments`)).data[0]
-    || await make('appStoreVersionExperimentTreatments', 'appStoreVersionExperimentTreatments', { name: 'AI eerst' }, 'appStoreVersionExperimentV2', 'appStoreVersionExperiments', exp.id);
+    || await make('appStoreVersionExperimentTreatments', 'appStoreVersionExperimentTreatments', { name: 'Rustig' }, 'appStoreVersionExperimentV2', 'appStoreVersionExperiments', exp.id);
   const locs = (await api('GET', `appStoreVersionExperimentTreatments/${tr.id}/appStoreVersionExperimentTreatmentLocalizations`)).data;
-  for (const [locale, dir] of Object.entries(DIR)) {
+  for (const [locale, dir] of Object.entries(TEST_DIR)) {
     const loc = locs.find((l) => l.attributes.locale === locale)
       || await make('appStoreVersionExperimentTreatmentLocalizations', 'appStoreVersionExperimentTreatmentLocalizations', { locale }, 'appStoreVersionExperimentTreatment', 'appStoreVersionExperimentTreatments', tr.id);
     const set = (await api('GET', `appStoreVersionExperimentTreatmentLocalizations/${loc.id}/appScreenshotSets`)).data.find((x) => x.attributes.screenshotDisplayType === DISPLAY)
       || await make('appScreenshotSets', 'appScreenshotSets', { screenshotDisplayType: DISPLAY }, 'appStoreVersionExperimentTreatmentLocalization', 'appStoreVersionExperimentTreatmentLocalizations', loc.id);
     for (const x of (await api('GET', `appScreenshotSets/${set.id}/appScreenshots`)).data) await api('DELETE', `appScreenshots/${x.id}`);
-    const files = readdirSync(dir).sort(), ids = [];
-    for (const f of [files[1], files[0], ...files.slice(2)]) ids.push(await upload(set.id, `${dir}/${f}`, f));
+    const ids = [];
+    for (const f of readdirSync(dir).sort()) ids.push(await upload(set.id, `${dir}/${f}`, f));
     await order(set.id, ids);
     console.log(`${locale}: ${ids.length} testschermen geplaatst`);
   }
   console.log('Test staat klaar als concept, niet gestart.');
 }
 
+// Creative assets: alleen uploaden naar de mediabibliotheek. Ter review indienen en plaatsen gebeurt niet hier.
+async function assets(app) {
+  const lib = (await api('GET', `apps/${app.id}/assetLibrary`)).data;
+  const have = (await api('GET', `appAssetLibraries/${lib.id}/images?limit=200`)).data;
+  for (const [locale, L] of [['nl-NL', 'nl'], ['en-US', 'en']])
+    for (const name of ['header', 'zoekresultaat']) {
+      const buf = readFileSync(`store/assets/${L}/${name}.png`);
+      const referenceName = `treck-${name}-${L}-${createHash('md5').update(buf).digest('hex').slice(0, 8)}`;
+      let img = have.find((x) => x.attributes.referenceName === referenceName && x.attributes.state !== 'FAILED');
+      if (!img) {
+        img = (await api('POST', 'appAssetLibraryImages', { type: 'appAssetLibraryImages', attributes: { fileName: `${referenceName}.png`, fileSize: buf.length, category: 'CREATIVE_ASSETS', referenceName }, relationships: { assetLibrary: rel('appAssetLibraries', lib.id) } })).data;
+        for (const op of img.attributes.uploadOperations) {
+          const r = await fetch(op.url, { method: op.method, headers: Object.fromEntries(op.requestHeaders.map((h) => [h.name, h.value])), body: buf.subarray(op.offset, op.offset + op.length) });
+          if (!r.ok) throw new Error(`upload ${referenceName} ${r.status}`);
+        }
+        await api('PATCH', `appAssetLibraryImages/${img.id}`, { type: 'appAssetLibraryImages', id: img.id, attributes: { uploaded: true } });
+      }
+      for (let n = 0; n < 30 && ['AWAITING_UPLOAD', 'UPLOAD_COMPLETE'].includes(img.attributes.state); n++) {
+        await new Promise((ok) => setTimeout(ok, 5000));
+        img = (await api('GET', `appAssetLibraryImages/${img.id}`)).data;
+      }
+      console.log(`${referenceName}: ${img.attributes.state}${img.attributes.stateDetails ? ` ${JSON.stringify(img.attributes.stateDetails)}` : ''}`);
+    }
+}
+
 const app = await findApp();
 if (MODE === 'draft') await draft(app);
 if (MODE === 'test') await test(app);
+if (MODE === 'assets') await assets(app);
 const versions = (await api('GET', `apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=3`)).data;
 for (const v of versions.slice(0, 1)) {
   console.log(`versie ${v.attributes.versionString}: ${v.attributes.appStoreState}`);
@@ -78,6 +113,8 @@ for (const v of versions.slice(0, 1)) {
     console.log(`\n[${a.locale}] trefwoorden: ${a.keywords}\npromo: ${a.promotionalText}\nbeschrijving:\n${a.description}`);
     for (const s of (await api('GET', `appStoreVersionLocalizations/${l.id}/appScreenshotSets?include=appScreenshots&limit=20`)).data)
       console.log(`  schermen ${s.attributes.screenshotDisplayType}: ${s.relationships.appScreenshots.data?.length ?? '?'} ${(await api('GET', `appScreenshotSets/${s.id}/appScreenshots`)).data.map((x) => x.attributes.fileName).join(', ')}`);
+    for (const s of (await api('GET', `appStoreVersionLocalizations/${l.id}/appPreviewSets`)).data)
+      console.log(`  video ${s.attributes.previewType}: ${(await api('GET', `appPreviewSets/${s.id}/appPreviews`)).data.map((x) => x.attributes.fileName).join(', ')}`);
   }
 }
 for (const i of (await api('GET', `apps/${app.id}/appInfos`)).data)
