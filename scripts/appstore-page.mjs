@@ -105,6 +105,11 @@ const app = await findApp();
 if (MODE === 'draft') await draft(app);
 if (MODE === 'test') await test(app);
 if (MODE === 'assets') await assets(app);
+if (MODE === 'assets') {
+  const r = await api('GET', 'appAssetLibraryRefData');
+  console.log('REF', JSON.stringify(r.data).slice(0, 60000));
+  for (const i of (await api('GET', `appAssetLibraries/${(await api('GET', `apps/${app.id}/assetLibrary`)).data.id}/images?limit=200`)).data) console.log('IMG', i.attributes.referenceName, i.attributes.specId);
+}
 const versions = (await api('GET', `apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=3`)).data;
 for (const v of versions.slice(0, 1)) {
   console.log(`versie ${v.attributes.versionString}: ${v.attributes.appStoreState}`);
