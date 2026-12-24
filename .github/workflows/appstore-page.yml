@@ -1,0 +1,23 @@
+# App Store-pagina (teksten, schermafbeeldingen, testpagina). Alleen handmatig; dient niets ter review in.
+name: App Store-pagina
+on:
+  workflow_dispatch: # alleen handmatig; GEEN pull_request-triggers (publieke repo)
+    inputs:
+      mode: { description: 'Wat', type: choice, options: [check], default: check }
+permissions:
+  contents: read
+concurrency: { group: appstore, cancel-in-progress: false }
+jobs:
+  page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - env:
+          ASC_KEY: '${{ secrets.ASC_KEY }}'
+          KEY_ID: '${{ secrets.ASC_KEY_ID }}'
+          ISSUER: '${{ secrets.ASC_ISSUER_ID }}'
+          MODE: '${{ inputs.mode }}'
+        run: node scripts/appstore-page.mjs
