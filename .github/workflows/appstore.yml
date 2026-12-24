@@ -1,0 +1,29 @@
+# App Store: een TestFlight-build ter review indienen (live na goedkeuring). Alleen handmatig. check = alleen lezen.
+name: App Store
+on:
+  workflow_dispatch: # alleen handmatig; GEEN pull_request-triggers (publieke repo)
+    inputs:
+      mode: { description: 'Wat', type: choice, options: [check, submit], default: check }
+      build: { description: 'Buildnummer (bij submit)', required: false }
+      news_nl: { description: 'Nieuw in deze versie (NL)', required: false }
+      news_en: { description: "What's new (EN)", required: false }
+permissions:
+  contents: read
+concurrency: { group: appstore, cancel-in-progress: false }
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - env:
+          ASC_KEY: '${{ secrets.ASC_KEY }}'
+          KEY_ID: '${{ secrets.ASC_KEY_ID }}'
+          ISSUER: '${{ secrets.ASC_ISSUER_ID }}'
+          MODE: '${{ inputs.mode }}'
+          BUILD: '${{ inputs.build }}'
+          NEWS_NL: '${{ inputs.news_nl }}'
+          NEWS_EN: '${{ inputs.news_en }}'
+        run: node scripts/appstore-submit.mjs
