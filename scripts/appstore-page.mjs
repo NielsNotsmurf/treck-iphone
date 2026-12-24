@@ -131,3 +131,20 @@ for (const i of (await api('GET', `apps/${app.id}/appInfos`)).data)
   for (const l of (await api('GET', `appInfos/${i.id}/appInfoLocalizations`)).data) console.log(`info ${i.attributes.appStoreState} [${l.attributes.locale}]: ${l.attributes.name} | ${l.attributes.subtitle}`);
 for (const p of (await api('GET', `apps/${app.id}/appCustomProductPages`)).data) console.log(`eigen pagina: ${p.attributes.name} (${p.attributes.visible ? 'zichtbaar' : 'verborgen'})`);
 for (const e of (await api('GET', `apps/${app.id}/appStoreVersionExperimentsV2`)).data) console.log(`test: ${e.attributes.name}: ${e.attributes.state}`);
+
+// Vindbaarheid en indienklaar. Publieke logs: van de reviewgegevens alleen of ze zijn ingevuld, nooit de waarden.
+if (MODE === 'check') {
+  const get = async (path) => { try { return (await api('GET', path)).data; } catch (e) { return console.log(`niet leesbaar: ${path.split('?')[0]} (${e.message.match(/ \d{3} /)?.[0]?.trim()})`); } };
+  console.log(`rechten inhoud: ${app.attributes.contentRightsDeclaration}, hoofdtaal: ${app.attributes.primaryLocale}`);
+  for (const i of (await get(`apps/${app.id}/appInfos`)) || []) {
+    if (i.attributes.appStoreState !== 'PREPARE_FOR_SUBMISSION') continue;
+    for (const c of ['primaryCategory', 'secondaryCategory']) console.log(`${c}: ${(await get(`appInfos/${i.id}/${c}`))?.id}`);
+    console.log(`leeftijd: ${i.attributes.appStoreAgeRating}`);
+    for (const l of (await get(`appInfos/${i.id}/appInfoLocalizations`)) || []) console.log(`privacy-url ${l.attributes.locale}: ${l.attributes.privacyPolicyUrl}`);
+  }
+  const v = ((await get(`apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=3`)) || [])[0];
+  console.log(`versie ${v.attributes.versionString}: copyright ${v.attributes.copyright}, release ${v.attributes.releaseType}`);
+  for (const l of (await get(`appStoreVersions/${v.id}/appStoreVersionLocalizations`)) || []) console.log(`urls ${l.attributes.locale}: support ${l.attributes.supportUrl}, marketing ${l.attributes.marketingUrl}, nieuw ${l.attributes.whatsNew ? 'ingevuld' : 'leeg'}`);
+  const rd = await get(`appStoreVersions/${v.id}/appStoreReviewDetail`);
+  console.log(`reviewgegevens: ${rd ? ['contactEmail', 'contactPhone', 'demoAccountName', 'demoAccountPassword', 'notes'].map((k) => `${k}=${rd.attributes[k] ? 'ja' : 'nee'}`).join(' ') + ` demo verplicht=${rd.attributes.demoAccountRequired}` : 'ontbreken'}`);
+}
