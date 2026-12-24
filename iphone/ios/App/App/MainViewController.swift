@@ -15,7 +15,7 @@ class MainViewController: CAPBridgeViewController {
 public class TreckWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "TreckWidgetPlugin"
     public let jsName = "TreckWidget"
-    public let pluginMethods: [CAPPluginMethod] = [CAPPluginMethod(name: "set", returnType: CAPPluginReturnPromise), CAPPluginMethod(name: "liveOk", returnType: CAPPluginReturnPromise), CAPPluginMethod(name: "live", returnType: CAPPluginReturnPromise)]
+    public let pluginMethods: [CAPPluginMethod] = [CAPPluginMethod(name: "set", returnType: CAPPluginReturnPromise), CAPPluginMethod(name: "liveOk", returnType: CAPPluginReturnPromise), CAPPluginMethod(name: "live", returnType: CAPPluginReturnPromise), CAPPluginMethod(name: "liveToken", returnType: CAPPluginReturnPromise)]
 
     @objc func set(_ call: CAPPluginCall) {
         let st = Gedeeld.schrijf(call.getString("data") ?? "")
@@ -27,11 +27,22 @@ public class TreckWidgetPlugin: CAPPlugin, CAPBridgedPlugin {
     @objc func liveOk(_ call: CAPPluginCall) {
         if #available(iOS 16.2, *) { call.resolve(["ok": ActivityAuthorizationInfo().areActivitiesEnabled]) } else { call.resolve(["ok": false]) }
     }
-    // live({on, d, k, g, l}): aan = starten of bijwerken, uit = beëindigen. Alleen datum, gegeten kcal, dagdoel en taal.
+    // live({on, d, s, l}): aan = starten of bijwerken, uit = beëindigen. Alleen datum, aantal reeksdagen en taal.
     @objc func live(_ call: CAPPluginCall) {
         guard #available(iOS 16.2, *) else { call.resolve(["ok": false]); return }
-        let aan = call.getBool("on") ?? false, d = call.getString("d") ?? "", k = call.getInt("k") ?? 0, g = call.getInt("g") ?? 0, nl = call.getString("l") != "en"
-        Task { await LiveBeheer.zet(aan: aan, d: d, k: k, g: g, nl: nl); call.resolve(["ok": true]) }
+        let aan = call.getBool("on") ?? false, d = call.getString("d") ?? "", s = call.getInt("s") ?? 0, nl = call.getString("l") != "en"
+        Task { await LiveBeheer.zet(aan: aan, d: d, s: s, nl: nl); call.resolve(["ok": true]) }
+    }
+
+    // 24 dec: code waarmee de server de Live Activity op afstand start (iOS 17.2+). Zo vroeg mogelijk luisteren en bewaren.
+    override public func load() {
+        guard #available(iOS 17.2, *) else { return }
+        Task { for await t in Activity<TreckLiveAttributes>.pushToStartTokenUpdates { UserDefaults.standard.set(t.map { String(format: "%02x", $0) }.joined(), forKey: "treckLiveToken") } }
+    }
+    @objc func liveToken(_ call: CAPPluginCall) {
+        guard #available(iOS 17.2, *) else { call.resolve(["token": ""]); return }
+        let nu = Activity<TreckLiveAttributes>.pushToStartToken?.map { String(format: "%02x", $0) }.joined()
+        call.resolve(["token": nu ?? UserDefaults.standard.string(forKey: "treckLiveToken") ?? ""])
     }
 }
 
@@ -70,25 +81,23 @@ enum Gedeeld {
 // 13 dec: zelfde struct als in TRECKWidget.swift (de widget-extensie tekent hem).
 @available(iOS 16.2, *)
 struct TreckLiveAttributes: ActivityAttributes {
-    struct ContentState: Codable, Hashable { var k: Int; var g: Int; var nl: Bool }
+    struct ContentState: Codable, Hashable { var s: Int; var nl: Bool }
     var d: String
-    var start: Date
 }
 
-// iOS laat een Live Activity max. 8 uur leven en alleen vanuit de app in beeld starten: de web-app roept dit aan bij elke wijziging van Vandaag.
-// Zelfde dag en jonger dan 7 uur = bijwerken; anders (nieuwe dag of bijna verlopen) = beëindigen en opnieuw starten. staleDate = middernacht.
+// 24 dec: alleen bij een aflopende reeks; de web-app zet hem uit zodra er gelogd is. Zelfde dag = bijwerken, anders beëindigen. staleDate = middernacht.
 @available(iOS 16.2, *)
 enum LiveBeheer {
-    static func zet(aan: Bool, d: String, k: Int, g: Int, nl: Bool) async {
+    static func zet(aan: Bool, d: String, s: Int, nl: Bool) async {
         let oud = Activity<TreckLiveAttributes>.activities
-        guard aan, g > 0, ActivityAuthorizationInfo().areActivitiesEnabled else {
+        guard aan, s > 0, ActivityAuthorizationInfo().areActivitiesEnabled else {
             for a in oud { await a.end(nil, dismissalPolicy: .immediate) }
             return
         }
-        let inhoud = ActivityContent(state: TreckLiveAttributes.ContentState(k: k, g: g, nl: nl), staleDate: Calendar.current.startOfDay(for: Date().addingTimeInterval(86400)))
-        let goed = oud.first { $0.attributes.d == d && Date().timeIntervalSince($0.attributes.start) < 7 * 3600 }
+        let inhoud = ActivityContent(state: TreckLiveAttributes.ContentState(s: s, nl: nl), staleDate: Calendar.current.startOfDay(for: Date().addingTimeInterval(86400)))
+        let goed = oud.first { $0.attributes.d == d }
         for a in oud where a.id != goed?.id { await a.end(nil, dismissalPolicy: .immediate) }
         if let a = goed { await a.update(inhoud); return }
-        _ = try? Activity.request(attributes: TreckLiveAttributes(d: d, start: Date()), content: inhoud)
+        _ = try? Activity.request(attributes: TreckLiveAttributes(d: d), content: inhoud)
     }
 }

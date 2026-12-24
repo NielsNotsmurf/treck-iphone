@@ -156,48 +156,50 @@ struct TRECKScanWidget: Widget {
     }
 }
 
-// 13 dec: Live Activity (vergrendelscherm + Dynamic Island): kcal over vandaag. Zelfde pakket als de widget (datum, gegeten, dagdoel, taal).
-// De app (TreckWidgetPlugin.live) maakt en werkt hem bij; deze struct staat ook in MainViewController.swift en moet gelijk blijven.
+// 24 dec: Live Activity zoals Duolingo: alleen als de reeks afloopt (vandaag nog niets gelogd). Aftellen tot middernacht.
+// Gestart door de server (APNs push-to-start) of door de app (TreckWidgetPlugin.live). Deze struct staat ook in MainViewController.swift en moet gelijk blijven;
+// namen en velden moeten ook gelijk zijn aan src/push.js (liveStart) in de privé-repo.
 @available(iOS 16.2, *)
 struct TreckLiveAttributes: ActivityAttributes {
-    struct ContentState: Codable, Hashable { var k: Int; var g: Int; var nl: Bool }
+    struct ContentState: Codable, Hashable { var s: Int; var nl: Bool }
     var d: String
-    var start: Date
+}
+
+// Middernacht aan het eind van dag d.
+private func einde(_ d: String) -> Date {
+    let f = DateFormatter(); f.calendar = Calendar(identifier: .gregorian); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd"
+    let start = f.date(from: d) ?? Calendar.current.startOfDay(for: Date())
+    return Calendar.current.date(byAdding: .day, value: 1, to: start) ?? Date()
 }
 
 @available(iOS 16.2, *)
-struct LiveRing: View {
-    let s: TreckLiveAttributes.ContentState
-    let w: CGFloat
+struct LiveTijd: View {
+    let d: String
     var body: some View {
-        ZStack {
-            Circle().stroke(accent.opacity(0.2), lineWidth: w)
-            Circle().trim(from: 0, to: min(1, Double(s.k) / Double(max(1, s.g))))
-                .stroke(s.g - s.k < 0 ? Color.red : accent, style: StrokeStyle(lineWidth: w, lineCap: .round)).rotationEffect(.degrees(-90))
-        }
+        let nu = Date()
+        Text(timerInterval: nu...max(nu, einde(d)), countsDown: true).monospacedDigit().multilineTextAlignment(.trailing)
     }
 }
 
 @available(iOS 16.2, *)
 struct LiveLock: View {
+    let d: String
     let s: TreckLiveAttributes.ContentState
     let oud: Bool
     var body: some View {
-        let over = s.g - s.k
-        let stem = lees(Date()).stem
         HStack(spacing: 14) {
-            Trecky(stem: stem).frame(width: 48, height: 48)
+            Trecky(stem: oud ? "neutraal" : "sip").frame(width: 48, height: 48)
             if oud {
                 Text(s.nl ? "Nieuwe dag: open TRECK" : "New day: open TRECK").font(.system(size: 15, weight: .semibold))
+                Spacer(minLength: 0)
             } else {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("TRECK").font(.system(size: 12, weight: .heavy)).foregroundColor(accent)
-                    Text(over >= 0 ? "\(over) kcal \(s.nl ? "over" : "left")" : "\(-over) kcal \(s.nl ? "te veel" : "over")").font(.system(size: 20, weight: .bold, design: .rounded))
-                    Text("\(s.k) / \(s.g) kcal").font(.system(size: 12)).foregroundColor(.secondary)
+                    Label(s.nl ? "Reeks van \(s.s) dagen" : "\(s.s)-day streak", systemImage: "flame.fill").font(.system(size: 17, weight: .bold, design: .rounded)).foregroundColor(accent)
+                    Text(s.nl ? "Log vandaag iets om hem te houden" : "Log something today to keep it").font(.system(size: 13)).foregroundColor(.secondary)
                 }
+                Spacer(minLength: 0)
+                LiveTijd(d: d).font(.system(size: 20, weight: .bold, design: .rounded)).frame(width: 90)
             }
-            Spacer(minLength: 0)
-            if !oud { LiveRing(s: s, w: 6).frame(width: 40, height: 40) }
         }.padding(14)
     }
 }
@@ -206,21 +208,18 @@ struct LiveLock: View {
 struct TRECKLive: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: TreckLiveAttributes.self) { c in
-            LiveLock(s: c.state, oud: c.isStale)
+            LiveLock(d: c.attributes.d, s: c.state, oud: c.isStale)
         } dynamicIsland: { c in
             DynamicIsland {
-                DynamicIslandExpandedRegion(.leading) { Trecky(stem: lees(Date()).stem).frame(width: 44, height: 44).padding(.leading, 4) }
-                DynamicIslandExpandedRegion(.trailing) {
-                    Text("\(abs(c.state.g - c.state.k))").font(.system(size: 24, weight: .bold, design: .rounded))
-                    + Text(c.state.g >= c.state.k ? " kcal \(c.state.nl ? "over" : "left")" : " kcal \(c.state.nl ? "te veel" : "over")").font(.system(size: 12))
-                }
-                DynamicIslandExpandedRegion(.bottom) { Text("\(c.state.k) / \(c.state.g) kcal").font(.system(size: 12)).foregroundColor(.secondary) }
+                DynamicIslandExpandedRegion(.leading) { Trecky(stem: "sip").frame(width: 44, height: 44).padding(.leading, 4) }
+                DynamicIslandExpandedRegion(.trailing) { LiveTijd(d: c.attributes.d).font(.system(size: 20, weight: .bold, design: .rounded)).frame(width: 90) }
+                DynamicIslandExpandedRegion(.bottom) { Text(c.state.nl ? "Log iets om je reeks van \(c.state.s) dagen te houden" : "Log something to keep your \(c.state.s)-day streak").font(.system(size: 13)) }
             } compactLeading: {
-                Trecky(stem: lees(Date()).stem).frame(width: 22, height: 22)
+                Image(systemName: "flame.fill").foregroundColor(accent)
             } compactTrailing: {
-                Text("\(abs(c.state.g - c.state.k))").font(.system(size: 14, weight: .semibold, design: .rounded))
+                LiveTijd(d: c.attributes.d).font(.system(size: 13, weight: .semibold, design: .rounded)).frame(width: 56)
             } minimal: {
-                LiveRing(s: c.state, w: 3).frame(width: 18, height: 18)
+                Image(systemName: "flame.fill").foregroundColor(accent)
             }
         }
     }
