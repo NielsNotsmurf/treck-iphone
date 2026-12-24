@@ -76,12 +76,16 @@ async function test(app) {
   console.log('Test staat klaar als concept, niet gestart.');
 }
 
-// Creative assets: alleen uploaden naar de mediabibliotheek. Ter review indienen en plaatsen gebeurt niet hier.
+// Creative assets: uploaden en op de concept-versie zetten; ze gaan pas mee ter review als die versie wordt ingediend.
 async function assets(app) {
   const lib = (await api('GET', `apps/${app.id}/assetLibrary`)).data;
   const have = (await api('GET', `appAssetLibraries/${lib.id}/images?limit=200`)).data;
-  for (const [locale, L] of [['nl-NL', 'nl'], ['en-US', 'en']])
-    for (const name of ['header', 'zoekresultaat']) {
+  const ver = (await api('GET', `apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=10`)).data.find((v) => v.attributes.appStoreState === 'PREPARE_FOR_SUBMISSION');
+  if (!ver) throw new Error('geen concept-versie');
+  const locs = (await api('GET', `appStoreVersions/${ver.id}/appStoreVersionLocalizations`)).data;
+  for (const [locale, L] of [['nl-NL', 'nl'], ['en-US', 'en'], ['en-GB', 'en']])
+    for (const [name, placementType] of [['header', 'PRODUCT_PAGE_HEADER_ASSET'], ['zoekresultaat', 'APP_STORE_SEARCH_RESULTS_ASSET']]) {
+      const loc = locs.find((l) => l.attributes.locale === locale);
       const buf = readFileSync(`store/assets/${L}/${name}.png`);
       const referenceName = `treck-${name}-${L}-${createHash('md5').update(buf).digest('hex').slice(0, 8)}`;
       let img = have.find((x) => x.attributes.referenceName === referenceName && x.attributes.state !== 'FAILED');
@@ -92,12 +96,18 @@ async function assets(app) {
           if (!r.ok) throw new Error(`upload ${referenceName} ${r.status}`);
         }
         await api('PATCH', `appAssetLibraryImages/${img.id}`, { type: 'appAssetLibraryImages', id: img.id, attributes: { uploaded: true } });
+        have.push(img);
       }
       for (let n = 0; n < 30 && ['AWAITING_UPLOAD', 'UPLOAD_COMPLETE'].includes(img.attributes.state); n++) {
         await new Promise((ok) => setTimeout(ok, 5000));
         img = (await api('GET', `appAssetLibraryImages/${img.id}`)).data;
       }
       console.log(`${referenceName}: ${img.attributes.state}${img.attributes.stateDetails ? ` ${JSON.stringify(img.attributes.stateDetails)}` : ''}`);
+      const old = (await api('GET', `appStoreVersionLocalizations/${loc.id}/placements?filter[placementType]=${placementType}&include=image`)).data;
+      if (old.some((p) => p.relationships?.image?.data?.id === img.id)) { console.log(`${locale}: ${name} stond al`); continue; }
+      for (const p of old) await api('DELETE', `appAssetLibraryPlacements/${p.id}`);
+      const p = (await api('POST', 'appAssetLibraryPlacements', { type: 'appAssetLibraryPlacements', attributes: { placementType, placementGroup: 'DEFAULT_PROFILE' }, relationships: { image: rel('appAssetLibraryImages', img.id), appStoreVersionLocalization: rel('appStoreVersionLocalizations', loc.id) } })).data;
+      console.log(`${locale}: ${name} geplaatst (${p.attributes.state})`);
     }
 }
 
@@ -105,11 +115,6 @@ const app = await findApp();
 if (MODE === 'draft') await draft(app);
 if (MODE === 'test') await test(app);
 if (MODE === 'assets') await assets(app);
-if (MODE === 'assets') {
-  const r = await api('GET', 'appAssetLibraryRefData');
-  console.log('REF', JSON.stringify(r.data).slice(0, 60000));
-  for (const i of (await api('GET', `appAssetLibraries/${(await api('GET', `apps/${app.id}/assetLibrary`)).data.id}/images?limit=200`)).data) console.log('IMG', i.attributes.referenceName, i.attributes.specId);
-}
 const versions = (await api('GET', `apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=3`)).data;
 for (const v of versions.slice(0, 1)) {
   console.log(`versie ${v.attributes.versionString}: ${v.attributes.appStoreState}`);
