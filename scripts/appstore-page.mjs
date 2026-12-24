@@ -114,6 +114,16 @@ async function assets(app) {
 const app = await findApp();
 if (MODE === 'draft') await draft(app);
 if (MODE === 'test') await test(app);
+if (MODE === 'test-indienen') {
+  // Alleen de A/B-test ter review; starten is een aparte stap.
+  const exp = (await api('GET', `apps/${app.id}/appStoreVersionExperimentsV2`)).data.find((e) => e.attributes.name === TEST);
+  if (exp?.attributes.state !== 'PREPARE_FOR_SUBMISSION') throw new Error(`test niet klaar om in te dienen: ${exp?.attributes.state}`);
+  const open = (await api('GET', `reviewSubmissions?filter[app]=${app.id}&filter[platform]=IOS&filter[state]=READY_FOR_REVIEW`)).data[0];
+  const sub = open || (await api('POST', 'reviewSubmissions', { type: 'reviewSubmissions', attributes: { platform: 'IOS' }, relationships: { app: rel('apps', app.id) } })).data;
+  await api('POST', 'reviewSubmissionItems', { type: 'reviewSubmissionItems', relationships: { reviewSubmission: rel('reviewSubmissions', sub.id), appStoreVersionExperimentV2: rel('appStoreVersionExperiments', exp.id) } });
+  await api('PATCH', `reviewSubmissions/${sub.id}`, { type: 'reviewSubmissions', id: sub.id, attributes: { submitted: true } });
+  console.log('A/B-test ingediend ter review.');
+}
 if (MODE === 'assets') await assets(app);
 const versions = (await api('GET', `apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=3`)).data;
 for (const v of versions.slice(0, 1)) {
