@@ -55,7 +55,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- 2 dec: geen advertentie-ID (Play-verklaring "nee"), ook niet via een bibliotheek -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
-    <!-- 2 dec: Play: alleen de Health Connect-rechten die TRECK echt leest (actief, rust, gewicht, stappen sinds 5 dec); de rest van de plugin eruit -->
+    <!-- 2 dec: Play: alleen de Health Connect-rechten die TRECK echt leest (actief, rust, gewicht, stappen sinds 5 dec) en schrijft (voeding, 24 dec); de rest van de plugin eruit -->
     <uses-permission android:name="android.permission.health.WRITE_STEPS" tools:node="remove" />
     <uses-permission android:name="android.permission.health.READ_DISTANCE" tools:node="remove" />
     <uses-permission android:name="android.permission.health.WRITE_DISTANCE" tools:node="remove" />
@@ -97,7 +97,6 @@
     <uses-permission android:name="android.permission.health.READ_HYDRATION" tools:node="remove" />
     <uses-permission android:name="android.permission.health.WRITE_HYDRATION" tools:node="remove" />
     <uses-permission android:name="android.permission.health.READ_NUTRITION" tools:node="remove" />
-    <uses-permission android:name="android.permission.health.WRITE_NUTRITION" tools:node="remove" />
     <uses-permission android:name="android.permission.health.READ_EXERCISE" tools:node="remove" />
     <!-- TRECK: inspreken en foto's in de webview -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
