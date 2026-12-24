@@ -46,22 +46,26 @@ async function draft(app) {
 }
 
 async function test(app) {
-  const have = (await api('GET', `apps/${app.id}/appStoreVersionExperimentsV2`)).data.find((e) => e.attributes.name === TEST);
-  if (have) return console.log(`test bestaat al: ${have.attributes.state}`);
-  const exp = (await api('POST', 'v2/appStoreVersionExperiments', { type: 'appStoreVersionExperiments', attributes: { name: TEST, platform: 'IOS', trafficProportion: 50 }, relationships: { app: rel('apps', app.id) } })).data;
-  const tr = (await api('POST', 'appStoreVersionExperimentTreatments', { type: 'appStoreVersionExperimentTreatments', attributes: { name: 'AI eerst' }, relationships: { appStoreVersionExperimentV2: rel('appStoreVersionExperiments', exp.id) } })).data;
+  const make = async (path, type, attributes, key, parentType, parent) => (await api('POST', path, { type, attributes, relationships: { [key]: rel(parentType, parent) } })).data;
+  let exp = (await api('GET', `apps/${app.id}/appStoreVersionExperimentsV2`)).data.find((e) => e.attributes.name === TEST);
+  if (exp && exp.attributes.state !== 'PREPARE_FOR_SUBMISSION') return console.log(`test loopt al: ${exp.attributes.state}`);
+  exp ||= await make('v2/appStoreVersionExperiments', 'appStoreVersionExperiments', { name: TEST, platform: 'IOS', trafficProportion: 50 }, 'app', 'apps', app.id);
+  const tr = (await api('GET', `v2/appStoreVersionExperiments/${exp.id}/appStoreVersionExperimentTreatments`)).data[0]
+    || await make('appStoreVersionExperimentTreatments', 'appStoreVersionExperimentTreatments', { name: 'AI eerst' }, 'appStoreVersionExperimentV2', 'appStoreVersionExperiments', exp.id);
+  const locs = (await api('GET', `appStoreVersionExperimentTreatments/${tr.id}/appStoreVersionExperimentTreatmentLocalizations`)).data;
   for (const [locale, dir] of Object.entries(DIR)) {
-    const loc = (await api('POST', 'appStoreVersionExperimentTreatmentLocalizations', { type: 'appStoreVersionExperimentTreatmentLocalizations', attributes: { locale }, relationships: { appStoreVersionExperimentTreatment: rel('appStoreVersionExperimentTreatments', tr.id) } })).data;
-    const set = (await api('POST', 'appScreenshotSets', { type: 'appScreenshotSets', attributes: { screenshotDisplayType: DISPLAY }, relationships: { appStoreVersionExperimentTreatmentLocalization: rel('appStoreVersionExperimentTreatmentLocalizations', loc.id) } })).data;
-    const files = readdirSync(dir).sort();
-    const ids = [];
+    const loc = locs.find((l) => l.attributes.locale === locale)
+      || await make('appStoreVersionExperimentTreatmentLocalizations', 'appStoreVersionExperimentTreatmentLocalizations', { locale }, 'appStoreVersionExperimentTreatment', 'appStoreVersionExperimentTreatments', tr.id);
+    const set = (await api('GET', `appStoreVersionExperimentTreatmentLocalizations/${loc.id}/appScreenshotSets`)).data.find((x) => x.attributes.screenshotDisplayType === DISPLAY)
+      || await make('appScreenshotSets', 'appScreenshotSets', { screenshotDisplayType: DISPLAY }, 'appStoreVersionExperimentTreatmentLocalization', 'appStoreVersionExperimentTreatmentLocalizations', loc.id);
+    for (const x of (await api('GET', `appScreenshotSets/${set.id}/appScreenshots`)).data) await api('DELETE', `appScreenshots/${x.id}`);
+    const files = readdirSync(dir).sort(), ids = [];
     for (const f of [files[1], files[0], ...files.slice(2)]) ids.push(await upload(set.id, `${dir}/${f}`, f));
     await order(set.id, ids);
-    console.log(`${locale}: testschermen geplaatst`);
+    console.log(`${locale}: ${ids.length} testschermen geplaatst`);
   }
   console.log('Test staat klaar als concept, niet gestart.');
 }
-
 
 const app = await findApp();
 if (MODE === 'draft') await draft(app);
