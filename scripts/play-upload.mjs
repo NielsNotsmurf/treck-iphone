@@ -31,8 +31,10 @@ const put = (path, file) => api(`${path}?uploadType=media`, 'POST', readFileSync
 const { id } = await api('');
 // Staat de build al in Play (bv. via de interne test), dan niet opnieuw uploaden maar alleen op de track zetten.
 let versionCode = Number(aab.match(/(\d+)\.aab$/)?.[1]);
-if (!((await api(`/${id}/bundles`, 'GET')).bundles || []).some((b) => b.versionCode === versionCode)) ({ versionCode } = await put(`/${id}/bundles`, aab));
-await put(`/${id}/apks/${versionCode}/deobfuscationFiles/proguard`, mapping);
+if (!((await api(`/${id}/bundles`, 'GET')).bundles || []).some((b) => b.versionCode === versionCode)) {
+  ({ versionCode } = await put(`/${id}/bundles`, aab));
+  await put(`/${id}/apks/${versionCode}/deobfuscationFiles/proguard`, mapping); // bij een bestaande bundel mag dit niet meer
+}
 await api(`/${id}/tracks/${track}`, 'PUT', JSON.stringify({ releases: [{ versionCodes: [String(versionCode)], status: 'completed' }] }));
 await api(`/${id}:commit`);
 console.log(`Versie ${versionCode} staat in Play, track ${track}`);
