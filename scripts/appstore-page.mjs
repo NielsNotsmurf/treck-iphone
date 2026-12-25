@@ -111,8 +111,29 @@ async function assets(app) {
     }
 }
 
+// Alleen de iPad-schermen op de concept-versie vervangen (live kan niet meer); iPhone en teksten blijven ongemoeid.
+async function ipad(app) {
+  const versions = (await api('GET', `apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=10`)).data;
+  let ver = versions.find((v) => v.attributes.appStoreState === 'PREPARE_FOR_SUBMISSION');
+  if (!ver) ver = (await api('POST', 'appStoreVersions', { type: 'appStoreVersions', attributes: { platform: 'IOS', versionString: '1.11', releaseType: 'AFTER_APPROVAL' }, relationships: { app: rel('apps', app.id) } })).data;
+  console.log(`concept: versie ${ver.attributes.versionString}`);
+  for (const l of (await api('GET', `appStoreVersions/${ver.id}/appStoreVersionLocalizations`)).data) {
+    const L = { 'nl-NL': 'nl', 'en-US': 'en' }[l.attributes.locale];
+    if (!L) continue;
+    const type = 'APP_IPAD_PRO_3GEN_129';
+    const set = (await api('GET', `appStoreVersionLocalizations/${l.id}/appScreenshotSets`)).data.find((x) => x.attributes.screenshotDisplayType === type)
+      || (await api('POST', 'appScreenshotSets', { type: 'appScreenshotSets', attributes: { screenshotDisplayType: type }, relationships: { appStoreVersionLocalization: rel('appStoreVersionLocalizations', l.id) } })).data;
+    for (const x of (await api('GET', `appScreenshotSets/${set.id}/appScreenshots`)).data) await api('DELETE', `appScreenshots/${x.id}`);
+    const ids = [];
+    for (const f of readdirSync(`store/screens-ipad/${L}`).sort()) ids.push(await upload(set.id, `store/screens-ipad/${L}/${f}`, f));
+    await order(set.id, ids);
+    console.log(`${l.attributes.locale}: ${ids.length} iPad-schermen`);
+  }
+}
+
 const app = await findApp();
 if (MODE === 'draft') await draft(app);
+if (MODE === 'ipad') await ipad(app);
 if (MODE === 'test') await test(app);
 if (MODE === 'test-indienen') {
   // Alleen de A/B-test ter review; starten is een aparte stap.
