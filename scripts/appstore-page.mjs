@@ -120,14 +120,17 @@ async function ipad(app) {
   for (const l of (await api('GET', `appStoreVersions/${ver.id}/appStoreVersionLocalizations`)).data) {
     const L = { 'nl-NL': 'nl', 'en-US': 'en' }[l.attributes.locale];
     if (!L) continue;
-    const type = 'APP_IPAD_PRO_3GEN_129';
-    const set = (await api('GET', `appStoreVersionLocalizations/${l.id}/appScreenshotSets`)).data.find((x) => x.attributes.screenshotDisplayType === type)
-      || (await api('POST', 'appScreenshotSets', { type: 'appScreenshotSets', attributes: { screenshotDisplayType: type }, relationships: { appStoreVersionLocalization: rel('appStoreVersionLocalizations', l.id) } })).data;
-    for (const x of (await api('GET', `appScreenshotSets/${set.id}/appScreenshots`)).data) await api('DELETE', `appScreenshots/${x.id}`);
-    const ids = [];
-    for (const f of readdirSync(`store/screens-ipad/${L}`).sort()) ids.push(await upload(set.id, `store/screens-ipad/${L}/${f}`, f));
-    await order(set.id, ids);
-    console.log(`${l.attributes.locale}: ${ids.length} iPad-schermen`);
+    // iPad voor beide talen; iPhone alleen Engels (getalnotatie 1,090)
+    const jobs = [['APP_IPAD_PRO_3GEN_129', `store/screens-ipad/${L}`], ...(L === 'en' ? [[DISPLAY, DIR['en-US']]] : [])];
+    for (const [type, dir] of jobs) {
+      const set = (await api('GET', `appStoreVersionLocalizations/${l.id}/appScreenshotSets`)).data.find((x) => x.attributes.screenshotDisplayType === type)
+        || (await api('POST', 'appScreenshotSets', { type: 'appScreenshotSets', attributes: { screenshotDisplayType: type }, relationships: { appStoreVersionLocalization: rel('appStoreVersionLocalizations', l.id) } })).data;
+      for (const x of (await api('GET', `appScreenshotSets/${set.id}/appScreenshots`)).data) await api('DELETE', `appScreenshots/${x.id}`);
+      const ids = [];
+      for (const f of readdirSync(dir).sort()) ids.push(await upload(set.id, `${dir}/${f}`, f));
+      await order(set.id, ids);
+      console.log(`${l.attributes.locale} ${type}: ${ids.length} schermen`);
+    }
   }
 }
 
