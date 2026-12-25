@@ -5,7 +5,7 @@ on:
   workflow_dispatch: # alleen handmatig; GEEN pull_request-triggers (publieke repo)
     inputs:
       tag: { description: 'Release, bv. android-202', required: true }
-      track: { description: 'Track', type: choice, options: [production, internal], default: production }
+      track: { description: 'Track', type: choice, options: [production, internal, check], default: production }
 permissions:
   contents: read
 concurrency: { group: play, cancel-in-progress: false }
