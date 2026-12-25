@@ -19,6 +19,13 @@ const { access_token } = await call('https://oauth2.googleapis.com/token', { met
 const app = 'androidpublisher/v3/applications/nl.nielsscholtes.treck/edits';
 const api = (path, method = 'POST', body, type = 'application/json', upload = '') =>
   call(`https://androidpublisher.googleapis.com/${upload}${app}${path}`, { method, body, headers: { authorization: `Bearer ${access_token}`, 'content-type': type } });
+if (track === 'check') { // alleen lezen: wat staat er per track en welke bundels zijn er; niets wordt opgeslagen
+  const { id } = await api('');
+  for (const t of (await api(`/${id}/tracks`, 'GET')).tracks || []) console.log(`Track ${t.track}: ${(t.releases || []).map((r) => `${r.name || ''} [${r.versionCodes || ''}] ${r.status}`).join('; ')}`);
+  console.log(`Bundels: ${((await api(`/${id}/bundles`, 'GET')).bundles || []).map((b) => b.versionCode).join(', ')}`);
+  await api(`/${id}`, 'DELETE');
+  process.exit(0);
+}
 const put = (path, file) => api(`${path}?uploadType=media`, 'POST', readFileSync(file), 'application/octet-stream', 'upload/');
 
 const { id } = await api('');
