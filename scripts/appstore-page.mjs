@@ -70,6 +70,27 @@ async function teksten(app) {
   }
 }
 
+// Video's op het concept vervangen (store/video/{nl,en}.mp4: zonder prijs, 'gratis' of andere winkels).
+async function video(app) {
+  const ver = (await api('GET', `apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=10`)).data.find((v) => v.attributes.appStoreState === 'PREPARE_FOR_SUBMISSION');
+  if (!ver) throw new Error('geen concept-versie');
+  for (const l of (await api('GET', `appStoreVersions/${ver.id}/appStoreVersionLocalizations`)).data) {
+    const { locale } = l.attributes, lang = locale.slice(0, 2);
+    for (const set of (await api('GET', `appStoreVersionLocalizations/${l.id}/appPreviewSets`)).data) {
+      const old = (await api('GET', `appPreviewSets/${set.id}/appPreviews`)).data;
+      const buf = readFileSync(`store/video/${lang}.mp4`);
+      for (const x of old) await api('DELETE', `appPreviews/${x.id}`);
+      const pv = (await api('POST', 'appPreviews', { type: 'appPreviews', attributes: { fileName: `treck-${lang}-v2.mp4`, fileSize: buf.length, mimeType: 'video/mp4' }, relationships: { appPreviewSet: rel('appPreviewSets', set.id) } })).data;
+      for (const op of pv.attributes.uploadOperations) {
+        const r = await fetch(op.url, { method: op.method, headers: Object.fromEntries(op.requestHeaders.map((h) => [h.name, h.value])), body: buf.subarray(op.offset, op.offset + op.length) });
+        if (!r.ok) throw new Error(`upload video ${locale} ${r.status}`);
+      }
+      await api('PATCH', `appPreviews/${pv.id}`, { type: 'appPreviews', id: pv.id, attributes: { uploaded: true, sourceFileChecksum: createHash('md5').update(buf).digest('hex') } });
+      console.log(`${ver.attributes.versionString} ${locale} ${set.attributes.previewType}: video vervangen (${old.length} oud)`);
+    }
+  }
+}
+
 async function test(app) {
   const make = async (path, type, attributes, key, parentType, parent) => (await api('POST', path, { type, attributes, relationships: { [key]: rel(parentType, parent) } })).data;
   const all = (await api('GET', `apps/${app.id}/appStoreVersionExperimentsV2`)).data;
@@ -157,6 +178,7 @@ const app = await findApp();
 if (MODE === 'draft') await draft(app);
 if (MODE === 'ipad') await ipad(app);
 if (MODE === 'teksten') await teksten(app);
+if (MODE === 'video') await video(app);
 if (MODE === 'test') await test(app);
 if (MODE === 'test-indienen') {
   // Alleen de A/B-test ter review; starten is een aparte stap.
@@ -178,7 +200,7 @@ for (const v of versions.slice(0, 1)) {
     for (const s of (await api('GET', `appStoreVersionLocalizations/${l.id}/appScreenshotSets?include=appScreenshots&limit=20`)).data)
       console.log(`  schermen ${s.attributes.screenshotDisplayType}: ${s.relationships.appScreenshots.data?.length ?? '?'} ${(await api('GET', `appScreenshotSets/${s.id}/appScreenshots`)).data.map((x) => x.attributes.fileName).join(', ')}`);
     for (const s of (await api('GET', `appStoreVersionLocalizations/${l.id}/appPreviewSets`)).data)
-      console.log(`  video ${s.attributes.previewType}: ${(await api('GET', `appPreviewSets/${s.id}/appPreviews`)).data.map((x) => x.attributes.fileName).join(', ')}`);
+      console.log(`  video ${s.attributes.previewType}: ${(await api('GET', `appPreviewSets/${s.id}/appPreviews`)).data.map((x) => `${x.attributes.fileName} [${x.attributes.videoDeliveryState?.state || x.attributes.assetDeliveryState?.state}]`).join(', ')}`);
   }
 }
 for (const i of (await api('GET', `apps/${app.id}/appInfos`)).data)
