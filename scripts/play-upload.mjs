@@ -50,7 +50,7 @@ if (track === 'beelden') { // Engelse telefoonschermen vervangen; en-US houdt de
   const { id } = await api('');
   const f = (n) => `store/play-screens/en/${n}`;
   const names = readdirSync('store/play-screens/en').filter((n) => n.startsWith('0')).sort();
-  const sets = { 'en-GB': names.map(f), 'en-US': [...names.filter((n) => !/^0[48]/.test(n)).map(f), f('nieuwjaar-1.png'), f('nieuwjaar-2.png')] };
+  const sets = { 'en-GB': names.map(f), 'en-US': [...names.filter((n) => !/^0[38]/.test(n)).map(f), f('nieuwjaar-1.png'), f('nieuwjaar-2.png')] };
   for (const [lang, files] of Object.entries(sets)) {
     await api(`/${id}/listings/${lang}/phoneScreenshots`, 'DELETE');
     for (const file of files) await api(`/${id}/listings/${lang}/phoneScreenshots?uploadType=media`, 'POST', readFileSync(file), file.endsWith('.png') ? 'image/png' : 'image/jpeg', 'upload/');
