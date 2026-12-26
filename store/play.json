@@ -1,14 +1,26 @@
 {
  "nl-NL": {
-  "short": "Gratis calorieën tellen, zonder reclame. Zeg het, typ het of maak een foto.",
-  "intro": "Gratis calorieën tellen, zonder reclame. TRECK maakt bijhouden wat je eet zo makkelijk als een berichtje sturen, met extra's als je wilt."
+  "short": "Elke dag gratis AI: 7 hapjes per dag, na 60 dagen 3. Zonder reclame.",
+  "intro": "Gratis calorieën tellen, zonder reclame. TRECK maakt bijhouden wat je eet zo makkelijk als een berichtje sturen, met extra's als je wilt.",
+  "free": [
+   "AI probeer je gratis met 7 hapjes per dag in de eerste 60 dagen (een tekst kost 1 hapje, een foto of spraak 2). Daarna kun je altijd handmatig verder.",
+   "AI is elke dag gratis: 7 hapjes per dag in de eerste 60 dagen, daarna 3 per dag (een tekst kost 1 hapje, een foto of spraak 2)."
+  ]
  },
  "en-GB": {
-  "short": "Free calorie counter, no adverts. Say it, type it or snap a photo.",
-  "intro": "Count calories for free, with no adverts. TRECK makes tracking what you eat as easy as sending a message, with optional extras."
+  "short": "Free AI every day: 7 bites a day, 3 after 60 days. No adverts.",
+  "intro": "Count calories for free, with no adverts. TRECK makes tracking what you eat as easy as sending a message, with optional extras.",
+  "free": [
+   "Try AI for free with 7 bites per day during your first 60 days (text costs 1 bite; a photo or voice input costs 2). After that, you can always continue manually.",
+   "AI is free every day: 7 bites per day during your first 60 days, then 3 per day (text costs 1 bite; a photo or voice input costs 2)."
+  ]
  },
  "en-US": {
-  "short": "Free calorie counter, no ads. Say it, type it or snap a photo.",
-  "intro": "Count calories for free, with no ads. TRECK makes tracking what you eat as easy as sending a message, with optional extras."
+  "short": "Free AI every day: 7 bites a day, 3 after 60 days. No ads.",
+  "intro": "Count calories for free, with no ads. TRECK makes tracking what you eat as easy as sending a message, with optional extras.",
+  "free": [
+   "Try AI for free with 7 bites per day during your first 60 days (text costs 1 bite; a photo or voice input costs 2). After that, you can always continue manually.",
+   "AI is free every day: 7 bites per day during your first 60 days, then 3 per day (text costs 1 bite; a photo or voice input costs 2)."
+  ]
  }
 }

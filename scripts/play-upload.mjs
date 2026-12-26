@@ -27,13 +27,15 @@ if (track === 'check') { // alleen lezen: wat staat er per track, welke bundels 
   await api(`/${id}`, 'DELETE');
   process.exit(0);
 }
-if (track === 'listing') { // alleen de winkelteksten uit store/play.json: korte tekst + eerste alinea van de lange tekst; de rest blijft staan
+if (track === 'listing') { // alleen de winkelteksten uit store/play.json: korte tekst, eerste alinea en de zin over gratis AI; de rest blijft staan
   const texts = JSON.parse(readFileSync('store/play.json', 'utf8'));
   const { id } = await api('');
   for (const l of (await api(`/${id}/listings`, 'GET')).listings || []) {
     const t = texts[l.language];
     if (!t) continue;
-    const fullDescription = [t.intro, ...l.fullDescription.split('\n\n').slice(1)].join('\n\n');
+    const [from, to] = t.free;
+    if (!l.fullDescription.includes(from) && !l.fullDescription.includes(to)) throw new Error(`${l.language}: zin over gratis AI niet gevonden`);
+    const fullDescription = [t.intro, ...l.fullDescription.replace(from, to).split('\n\n').slice(1)].join('\n\n');
     await api(`/${id}/listings/${l.language}`, 'PATCH', JSON.stringify({ shortDescription: t.short, fullDescription }));
     console.log(`${l.language}: bijgewerkt`);
   }
