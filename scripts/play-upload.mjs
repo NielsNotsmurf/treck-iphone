@@ -19,11 +19,25 @@ const { access_token } = await call('https://oauth2.googleapis.com/token', { met
 const app = 'androidpublisher/v3/applications/nl.nielsscholtes.treck/edits';
 const api = (path, method = 'POST', body, type = 'application/json', upload = '') =>
   call(`https://androidpublisher.googleapis.com/${upload}${app}${path}`, { method, body, headers: { authorization: `Bearer ${access_token}`, 'content-type': type } });
-if (track === 'check') { // alleen lezen: wat staat er per track en welke bundels zijn er; niets wordt opgeslagen
+if (track === 'check') { // alleen lezen: wat staat er per track, welke bundels en welke winkelteksten; niets wordt opgeslagen
   const { id } = await api('');
+  for (const l of (await api(`/${id}/listings`, 'GET')).listings || []) console.log(JSON.stringify(l));
   for (const t of (await api(`/${id}/tracks`, 'GET')).tracks || []) console.log(`Track ${t.track}: ${(t.releases || []).map((r) => `${r.name || ''} [${r.versionCodes || ''}] ${r.status}`).join('; ')}`);
   console.log(`Bundels: ${((await api(`/${id}/bundles`, 'GET')).bundles || []).map((b) => b.versionCode).join(', ')}`);
   await api(`/${id}`, 'DELETE');
+  process.exit(0);
+}
+if (track === 'listing') { // alleen de winkelteksten uit store/play.json: korte tekst + eerste alinea van de lange tekst; de rest blijft staan
+  const texts = JSON.parse(readFileSync('store/play.json', 'utf8'));
+  const { id } = await api('');
+  for (const l of (await api(`/${id}/listings`, 'GET')).listings || []) {
+    const t = texts[l.language];
+    if (!t) continue;
+    const fullDescription = [t.intro, ...l.fullDescription.split('\n\n').slice(1)].join('\n\n');
+    await api(`/${id}/listings/${l.language}`, 'PATCH', JSON.stringify({ shortDescription: t.short, fullDescription }));
+    console.log(`${l.language}: bijgewerkt`);
+  }
+  await api(`/${id}:commit`);
   process.exit(0);
 }
 const put = (path, file) => api(`${path}?uploadType=media`, 'POST', readFileSync(file), 'application/octet-stream', 'upload/');
