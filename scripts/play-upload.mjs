@@ -1,6 +1,6 @@
 // Zet een getekende AAB (+ R8-mapping) in Google Play via de Developer API. Geen pakketten van derden (publieke repo, secret).
 // Env: PLAY_JSON (serviceaccount-sleutel), TRACK (production|internal). Gebruik: node scripts/play-upload.mjs app.aab mapping.txt
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { createSign } from 'node:crypto';
 
 const [aab, mapping] = process.argv.slice(2);
@@ -21,7 +21,11 @@ const api = (path, method = 'POST', body, type = 'application/json', upload = ''
   call(`https://androidpublisher.googleapis.com/${upload}${app}${path}`, { method, body, headers: { authorization: `Bearer ${access_token}`, 'content-type': type } });
 if (track === 'check') { // alleen lezen: wat staat er per track, welke bundels en welke winkelteksten; niets wordt opgeslagen
   const { id } = await api('');
-  for (const l of (await api(`/${id}/listings`, 'GET')).listings || []) console.log(JSON.stringify(l));
+  for (const l of (await api(`/${id}/listings`, 'GET')).listings || []) {
+    console.log(JSON.stringify(l));
+    for (const type of ['phoneScreenshots', 'sevenInchScreenshots', 'tenInchScreenshots', 'featureGraphic'])
+      console.log(`beelden ${l.language} ${type}: ${((await api(`/${id}/listings/${l.language}/${type}`, 'GET')).images || []).map((i) => i.sha256).join(' ')}`);
+  }
   for (const t of (await api(`/${id}/tracks`, 'GET')).tracks || []) console.log(`Track ${t.track}: ${(t.releases || []).map((r) => `${r.name || ''} [${r.versionCodes || ''}] ${r.status}`).join('; ')}`);
   console.log(`Bundels: ${((await api(`/${id}/bundles`, 'GET')).bundles || []).map((b) => b.versionCode).join(', ')}`);
   await api(`/${id}`, 'DELETE');
@@ -38,6 +42,19 @@ if (track === 'listing') { // alleen de winkelteksten uit store/play.json: korte
     const fullDescription = [t.intro, ...l.fullDescription.replace(from, to).split('\n\n').slice(1)].join('\n\n');
     await api(`/${id}/listings/${l.language}`, 'PATCH', JSON.stringify({ shortDescription: t.short, fullDescription }));
     console.log(`${l.language}: bijgewerkt`);
+  }
+  await api(`/${id}:commit`);
+  process.exit(0);
+}
+if (track === 'beelden') { // Engelse telefoonschermen vervangen; en-US houdt de twee nieuwjaarsbeelden achteraan (max 8)
+  const { id } = await api('');
+  const f = (n) => `store/play-screens/en/${n}`;
+  const names = readdirSync('store/play-screens/en').filter((n) => n.startsWith('0')).sort();
+  const sets = { 'en-GB': names.map(f), 'en-US': [...names.filter((n) => !/^0[38]/.test(n)).map(f), f('nieuwjaar-1.png'), f('nieuwjaar-2.png')] };
+  for (const [lang, files] of Object.entries(sets)) {
+    await api(`/${id}/listings/${lang}/phoneScreenshots`, 'DELETE');
+    for (const file of files) await api(`/${id}/listings/${lang}/phoneScreenshots?uploadType=media`, 'POST', readFileSync(file), file.endsWith('.png') ? 'image/png' : 'image/jpeg', 'upload/');
+    console.log(`${lang}: ${files.length} schermen`);
   }
   await api(`/${id}:commit`);
   process.exit(0);

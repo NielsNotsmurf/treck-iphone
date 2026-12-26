@@ -4,8 +4,8 @@ name: Play upload
 on:
   workflow_dispatch: # alleen handmatig; GEEN pull_request-triggers (publieke repo)
     inputs:
-      tag: { description: 'Release, bv. android-202 (niet nodig bij check/listing)' }
-      track: { description: 'Track', type: choice, options: [production, internal, check, listing], default: production }
+      tag: { description: 'Release, bv. android-202 (niet nodig bij check/listing/beelden)' }
+      track: { description: 'Track', type: choice, options: [production, internal, check, listing, beelden], default: production }
 permissions:
   contents: read
 concurrency: { group: play, cancel-in-progress: false }
@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
-      - if: inputs.track != 'check' && inputs.track != 'listing'
+      - if: inputs.track != 'check' && inputs.track != 'listing' && inputs.track != 'beelden'
         env: { GH_TOKEN: '${{ github.token }}', TAG: '${{ inputs.tag }}' }
         run: gh release download "$TAG" -p '*.aab' -p '*-mapping.txt' -D dl
       - env: { PLAY_JSON: '${{ secrets.PLAY_JSON }}', TRACK: '${{ inputs.track }}' }
