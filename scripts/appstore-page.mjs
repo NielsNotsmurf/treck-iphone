@@ -54,9 +54,12 @@ async function draft(app) {
 // Alleen teksten: actietekst op de live versie (mag zonder review), actietekst + beschrijving op een concept-versie. Schermen blijven staan.
 async function teksten(app) {
   const texts = JSON.parse(readFileSync('store/teksten.json', 'utf8'));
+  let seenLive = false; // alleen de nieuwste live versie (lijst staat nieuwste eerst)
   for (const v of (await api('GET', `apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=10`)).data) {
     const live = v.attributes.appStoreState === 'READY_FOR_SALE';
     if (!live && v.attributes.appStoreState !== 'PREPARE_FOR_SUBMISSION') continue;
+    if (live && seenLive) continue;
+    seenLive ||= live;
     for (const l of (await api('GET', `appStoreVersions/${v.id}/appStoreVersionLocalizations`)).data) {
       const t = texts[l.attributes.locale];
       if (!t) continue;
