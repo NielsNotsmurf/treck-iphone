@@ -70,6 +70,38 @@ async function teksten(app) {
   }
 }
 
+// Extra winkeltalen (store/talen.json) op de concept-versie, met de Engelse telefoonschermen. Niets wordt ingediend.
+async function talen(app) {
+  const texts = JSON.parse(readFileSync('store/talen.json', 'utf8'));
+  const ver = (await api('GET', `apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=10`)).data.find((v) => ['PREPARE_FOR_SUBMISSION', 'DEVELOPER_REJECTED', 'REJECTED', 'METADATA_REJECTED'].includes(v.attributes.appStoreState));
+  if (!ver) throw new Error('geen concept-versie');
+  const list = async () => (await api('GET', `appStoreVersions/${ver.id}/appStoreVersionLocalizations`)).data;
+  const en = (await list()).find((l) => l.attributes.locale === 'en-US').attributes;
+  for (const [locale, t] of Object.entries(texts)) {
+    const attributes = { description: t.ios, keywords: t.keywords, promotionalText: t.promotionalText, supportUrl: en.supportUrl, marketingUrl: en.marketingUrl };
+    let loc = (await list()).find((l) => l.attributes.locale === locale);
+    if (loc) await api('PATCH', `appStoreVersionLocalizations/${loc.id}`, { type: 'appStoreVersionLocalizations', id: loc.id, attributes });
+    else loc = (await api('POST', 'appStoreVersionLocalizations', { type: 'appStoreVersionLocalizations', attributes: { locale, ...attributes }, relationships: { appStoreVersion: rel('appStoreVersions', ver.id) } })).data;
+    let set = (await api('GET', `appStoreVersionLocalizations/${loc.id}/appScreenshotSets`)).data.find((x) => x.attributes.screenshotDisplayType === DISPLAY);
+    set ||= (await api('POST', 'appScreenshotSets', { type: 'appScreenshotSets', attributes: { screenshotDisplayType: DISPLAY }, relationships: { appStoreVersionLocalization: rel('appStoreVersionLocalizations', loc.id) } })).data;
+    for (const x of (await api('GET', `appScreenshotSets/${set.id}/appScreenshots`)).data) await api('DELETE', `appScreenshots/${x.id}`);
+    const ids = [];
+    for (const f of readdirSync(DIR['en-US']).sort()) ids.push(await upload(set.id, `${DIR['en-US']}/${f}`, f));
+    await order(set.id, ids);
+    console.log(`${ver.attributes.versionString} ${locale}: tekst en ${ids.length} schermen`);
+  }
+  for (const i of (await api('GET', `apps/${app.id}/appInfos`)).data.filter((i) => i.attributes.appStoreState === 'PREPARE_FOR_SUBMISSION')) {
+    const locs = (await api('GET', `appInfos/${i.id}/appInfoLocalizations`)).data;
+    const privacyPolicyUrl = locs.find((l) => l.attributes.locale === 'en-US')?.attributes.privacyPolicyUrl;
+    for (const [locale, { name, subtitle }] of Object.entries(texts)) {
+      const loc = locs.find((l) => l.attributes.locale === locale), attributes = { name, subtitle, privacyPolicyUrl };
+      if (loc) await api('PATCH', `appInfoLocalizations/${loc.id}`, { type: 'appInfoLocalizations', id: loc.id, attributes });
+      else await api('POST', 'appInfoLocalizations', { type: 'appInfoLocalizations', attributes: { locale, ...attributes }, relationships: { appInfo: rel('appInfos', i.id) } });
+      console.log(`${locale}: naam en ondertitel`);
+    }
+  }
+}
+
 // Video's op het concept vervangen (store/video/{nl,en}.mp4: zonder prijs, 'gratis' of andere winkels).
 async function video(app) {
   const ver = (await api('GET', `apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=10`)).data.find((v) => v.attributes.appStoreState === 'PREPARE_FOR_SUBMISSION');
@@ -178,6 +210,7 @@ const app = await findApp();
 if (MODE === 'draft') await draft(app);
 if (MODE === 'ipad') await ipad(app);
 if (MODE === 'teksten') await teksten(app);
+if (MODE === 'talen') await talen(app);
 if (MODE === 'video') await video(app);
 if (MODE === 'test') await test(app);
 if (MODE === 'test-indienen') {
