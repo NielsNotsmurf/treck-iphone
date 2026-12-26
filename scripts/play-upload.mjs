@@ -48,6 +48,18 @@ if (track === 'listing') { // alleen de winkelteksten uit store/play.json: korte
   await api(`/${id}:commit`);
   process.exit(0);
 }
+if (track === 'talen') { // extra winkeltalen uit store/talen.json, met de Engelse telefoonschermen
+  const texts = JSON.parse(readFileSync('store/talen.json', 'utf8'));
+  const { id } = await api('');
+  for (const [lang, t] of Object.entries(texts)) {
+    await api(`/${id}/listings/${lang}`, 'PUT', JSON.stringify({ language: lang, title: t.name, shortDescription: t.short, fullDescription: t.play }));
+    await api(`/${id}/listings/${lang}/phoneScreenshots`, 'DELETE');
+    for (const n of readdirSync('store/play-screens/en').sort()) await api(`/${id}/listings/${lang}/phoneScreenshots?uploadType=media`, 'POST', readFileSync(`store/play-screens/en/${n}`), 'image/jpeg', 'upload/');
+    console.log(`${lang}: tekst en schermen`);
+  }
+  await api(`/${id}:commit`);
+  process.exit(0);
+}
 if (track === 'beelden') { // telefoonschermen (NL + EN) en de banner vervangen door wat in store/play-screens staat
   const { id } = await api('');
   const send = async (lang, type, files) => {
