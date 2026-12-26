@@ -51,7 +51,9 @@ if (track === 'listing') { // alleen de winkelteksten uit store/play.json: korte
 if (track === 'talen') { // extra winkeltalen uit store/talen.json, met de Engelse telefoonschermen
   const texts = JSON.parse(readFileSync('store/talen.json', 'utf8'));
   const { id } = await api('');
-  for (const [lang, t] of Object.entries(texts)) {
+  const PLAY = { 'zh-Hans': 'zh-CN', 'ar-SA': 'ar', hi: 'hi-IN', ru: 'ru-RU' }; // App Store-code → Play-code
+  for (const [bron, t] of Object.entries(texts)) {
+    const lang = PLAY[bron] || bron;
     await api(`/${id}/listings/${lang}`, 'PUT', JSON.stringify({ language: lang, title: t.name, shortDescription: t.short, fullDescription: t.play }));
     await api(`/${id}/listings/${lang}/phoneScreenshots`, 'DELETE');
     for (const n of readdirSync('store/play-screens/en').sort()) await api(`/${id}/listings/${lang}/phoneScreenshots?uploadType=media`, 'POST', readFileSync(`store/play-screens/en/${n}`), 'image/jpeg', 'upload/');
