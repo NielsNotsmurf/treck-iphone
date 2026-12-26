@@ -23,6 +23,8 @@ if (track === 'check') { // alleen lezen: wat staat er per track, welke bundels 
   const { id } = await api('');
   for (const l of (await api(`/${id}/listings`, 'GET')).listings || []) {
     console.log(JSON.stringify(l));
+    for (const type of ['icon', 'featureGraphic']) for (const i of (await api(`/${id}/listings/${l.language}/${type}`, 'GET')).images || []) // openbare winkelbeelden
+      console.log(`bestand ${l.language} ${type} ${Buffer.from(await (await fetch(`${i.url}=s1024`)).arrayBuffer()).toString('base64')}`);
     for (const type of ['phoneScreenshots', 'sevenInchScreenshots', 'tenInchScreenshots', 'featureGraphic'])
       console.log(`beelden ${l.language} ${type}: ${((await api(`/${id}/listings/${l.language}/${type}`, 'GET')).images || []).map((i) => i.sha256).join(' ')}`);
   }
