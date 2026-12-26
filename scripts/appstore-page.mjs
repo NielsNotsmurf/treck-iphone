@@ -51,6 +51,25 @@ async function draft(app) {
     }
 }
 
+// Alleen teksten: actietekst op de live versie (mag zonder review), actietekst + beschrijving op een concept-versie. Schermen blijven staan.
+async function teksten(app) {
+  const texts = JSON.parse(readFileSync('store/teksten.json', 'utf8'));
+  let seenLive = false; // alleen de nieuwste live versie (lijst staat nieuwste eerst)
+  for (const v of (await api('GET', `apps/${app.id}/appStoreVersions?filter[platform]=IOS&limit=10`)).data) {
+    const live = v.attributes.appStoreState === 'READY_FOR_SALE';
+    if (!live && v.attributes.appStoreState !== 'PREPARE_FOR_SUBMISSION') continue;
+    if (live && seenLive) continue;
+    seenLive ||= live;
+    for (const l of (await api('GET', `appStoreVersions/${v.id}/appStoreVersionLocalizations`)).data) {
+      const t = texts[l.attributes.locale];
+      if (!t) continue;
+      const attributes = live ? { promotionalText: t.promotionalText } : { promotionalText: t.promotionalText, description: t.description };
+      await api('PATCH', `appStoreVersionLocalizations/${l.id}`, { type: 'appStoreVersionLocalizations', id: l.id, attributes });
+      console.log(`${v.attributes.versionString} ${l.attributes.locale}: bijgewerkt`);
+    }
+  }
+}
+
 async function test(app) {
   const make = async (path, type, attributes, key, parentType, parent) => (await api('POST', path, { type, attributes, relationships: { [key]: rel(parentType, parent) } })).data;
   const all = (await api('GET', `apps/${app.id}/appStoreVersionExperimentsV2`)).data;
@@ -137,6 +156,7 @@ async function ipad(app) {
 const app = await findApp();
 if (MODE === 'draft') await draft(app);
 if (MODE === 'ipad') await ipad(app);
+if (MODE === 'teksten') await teksten(app);
 if (MODE === 'test') await test(app);
 if (MODE === 'test-indienen') {
   // Alleen de A/B-test ter review; starten is een aparte stap.
