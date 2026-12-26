@@ -21,7 +21,11 @@ const api = (path, method = 'POST', body, type = 'application/json', upload = ''
   call(`https://androidpublisher.googleapis.com/${upload}${app}${path}`, { method, body, headers: { authorization: `Bearer ${access_token}`, 'content-type': type } });
 if (track === 'check') { // alleen lezen: wat staat er per track, welke bundels en welke winkelteksten; niets wordt opgeslagen
   const { id } = await api('');
-  for (const l of (await api(`/${id}/listings`, 'GET')).listings || []) console.log(JSON.stringify(l));
+  for (const l of (await api(`/${id}/listings`, 'GET')).listings || []) {
+    console.log(JSON.stringify(l));
+    for (const type of ['phoneScreenshots', 'sevenInchScreenshots', 'tenInchScreenshots', 'featureGraphic'])
+      console.log(`beelden ${l.language} ${type}: ${((await api(`/${id}/listings/${l.language}/${type}`, 'GET')).images || []).map((i) => i.sha256).join(' ')}`);
+  }
   for (const t of (await api(`/${id}/tracks`, 'GET')).tracks || []) console.log(`Track ${t.track}: ${(t.releases || []).map((r) => `${r.name || ''} [${r.versionCodes || ''}] ${r.status}`).join('; ')}`);
   console.log(`Bundels: ${((await api(`/${id}/bundles`, 'GET')).bundles || []).map((b) => b.versionCode).join(', ')}`);
   await api(`/${id}`, 'DELETE');
