@@ -7,6 +7,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.widget.RemoteViews;
+import android.content.res.Configuration;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
@@ -51,30 +52,36 @@ public class TreckWidget extends AppWidgetProvider {
         }
     }
 
+    // 26 dec: teksten uit res/values-*/i18n.xml, in de taal die de app meegeeft (ui), anders die van het toestel.
+    static Context taal(Context ctx, String l) {
+        if (l.isEmpty()) return ctx;
+        Configuration c = new Configuration(ctx.getResources().getConfiguration());
+        c.setLocale(Locale.forLanguageTag(l));
+        return ctx.createConfigurationContext(c);
+    }
+
     static RemoteViews views(Context ctx) {
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.treck_widget);
         Intent open = new Intent(ctx, MainActivity.class).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         v.setOnClickPendingIntent(R.id.w_root, PendingIntent.getActivity(ctx, 0, open, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
-        boolean nl = Locale.getDefault().getLanguage().equals("nl");
+        Context t = ctx;
         try {
             JSONObject p = new JSONObject(ctx.getSharedPreferences(PREFS, 0).getString("w", ""));
-            nl = !"en".equals(p.optString("l", nl ? "nl" : "en"));
+            t = taal(ctx, p.optString("ui", p.optString("l")));
             int g = p.getInt("g");
             if (g <= 0) throw new Exception("geen doel");
             String today = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
             int k = today.equals(p.optString("d")) ? p.optInt("k") : 0, over = g - k;
             v.setTextViewText(R.id.w_num, String.valueOf(Math.abs(over)));
-            v.setTextViewText(R.id.w_lbl, over >= 0 ? (nl ? "kcal over" : "kcal left") : (nl ? "kcal te veel" : "kcal over"));
+            v.setTextViewText(R.id.w_lbl, over >= 0 ? t.getString(R.string.w_over) : t.getString(R.string.w_teveel));
             v.setProgressBar(R.id.w_bar, g, Math.min(k, g), false);
             String stem = stemming(p, today);
             v.setImageViewResource(R.id.w_trecky, plaatje(stem));
-            String zin = stem.equals("verdrietig") ? (nl ? "Trecky mist je" : "Trecky misses you")
-                : stem.equals("sip") ? (nl ? "Trecky is slapjes" : "Trecky is running low")
-                : stem.equals("opgeladen") ? (nl ? "Trecky is opgeladen" : "Trecky is charged") : null;
-            v.setTextViewText(R.id.w_sub, zin != null ? zin : (nl ? "Gegeten " : "Eaten ") + k + " / " + g);
+            int zin = stem.equals("verdrietig") ? R.string.trecky_mist : stem.equals("sip") ? R.string.trecky_sip : stem.equals("opgeladen") ? R.string.trecky_opgeladen : 0;
+            v.setTextViewText(R.id.w_sub, zin != 0 ? t.getString(zin) : t.getString(R.string.w_gegeten) + " " + k + " / " + g);
         } catch (Exception e) {
             v.setTextViewText(R.id.w_num, "–");
-            v.setTextViewText(R.id.w_lbl, nl ? "Open de app om je dag te zien" : "Open the app to see your day");
+            v.setTextViewText(R.id.w_lbl, t.getString(R.string.w_open));
             v.setProgressBar(R.id.w_bar, 1, 0, false);
             v.setTextViewText(R.id.w_sub, "");
             v.setImageViewResource(R.id.w_trecky, R.drawable.trecky_neutraal);

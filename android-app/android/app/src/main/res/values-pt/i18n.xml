@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- gemaakt door TRECK/scripts/i18n-native.mjs -->
+<resources>
+    <string name="trecky_mist">Trecky está com saudade</string>
+    <string name="trecky_sip">Trecky está sem energia</string>
+    <string name="trecky_opgeladen">Trecky está com tudo</string>
+    <string name="w_open">Abra o app para ver seu dia</string>
+    <string name="w_over">kcal restantes</string>
+    <string name="w_teveel">kcal a mais</string>
+    <string name="w_gegeten">Consumido</string>
+    <string name="widget_desc">Quanto você ainda pode comer hoje.</string>
+</resources>

@@ -5,9 +5,42 @@ import ActivityKit
 // 3 dec: TRECK-widget: wat je vandaag nog mag eten (dagdoel − gegeten). Gegevens komen van de app via de gedeelde sleutelhanger.
 private let accent = Color(red: 0xf2 / 255, green: 0x54 / 255, blue: 0x2d / 255)
 
-struct Pakket: Codable { var d: String; var k: Int; var g: Int; var l: String?; var e: Int?; var t: Int?; var ed: String? }
-struct Entry: TimelineEntry { let date: Date; let k: Int; let g: Int; let nl: Bool; let leeg: Bool; var stem = "neutraal" }
+struct Pakket: Codable { var d: String; var k: Int; var g: Int; var l: String?; var e: Int?; var t: Int?; var ed: String?; var ui: String? }
+struct Entry: TimelineEntry { let date: Date; let k: Int; let g: Int; let taal: String; let leeg: Bool; var stem = "neutraal" }
 
+// i18n:begin (gemaakt door TRECK/scripts/i18n-native.mjs, niet met de hand wijzigen)
+private let talen: [String: [String: String]] = [
+    "en": ["Trecky mist je": "Trecky misses you", "Trecky is slapjes": "Trecky is running low", "Trecky is opgeladen": "Trecky is charged", "Open de app om je dag te zien": "Open the app to see your day", "Tik om iets toe te voegen": "Tap to add food", "kcal over": "kcal left", "kcal te veel": "kcal over", "Wat je vandaag nog mag eten.": "What you can still eat today.", "Scan product": "Scan product", "Scan direct een streepjescode.": "Scan a barcode right away.", "Nieuwe dag: open TRECK": "New day: open TRECK", "Reeks van %d dagen": "%d-day streak", "Log vandaag iets om hem te houden": "Log something today to keep it", "Log iets om je reeks van %d dagen te houden": "Log something to keep your %d-day streak"],
+    "de": ["Trecky mist je": "Trecky vermisst dich", "Trecky is slapjes": "Trecky ist schlapp", "Trecky is opgeladen": "Trecky ist aufgeladen", "Open de app om je dag te zien": "Öffne die App, um deinen Tag zu sehen", "Tik om iets toe te voegen": "Tippen, um etwas hinzuzufügen", "kcal over": "kcal übrig", "kcal te veel": "kcal zu viel", "Wat je vandaag nog mag eten.": "Was du heute noch essen kannst.", "Scan product": "Produkt scannen", "Scan direct een streepjescode.": "Scanne direkt einen Barcode.", "Nieuwe dag: open TRECK": "Neuer Tag: TRECK öffnen", "Reeks van %d dagen": "Serie von %d Tagen", "Log vandaag iets om hem te houden": "Trag heute etwas ein, um sie zu halten", "Log iets om je reeks van %d dagen te houden": "Trag etwas ein, um deine Serie von %d Tagen zu halten"],
+    "fr": ["Trecky mist je": "Trecky s'ennuie de toi", "Trecky is slapjes": "Trecky est à plat", "Trecky is opgeladen": "Trecky est en pleine forme", "Open de app om je dag te zien": "Ouvre l'app pour voir ta journée", "Tik om iets toe te voegen": "Touche pour ajouter un aliment", "kcal over": "kcal restantes", "kcal te veel": "kcal en trop", "Wat je vandaag nog mag eten.": "Ce que tu peux encore manger aujourd'hui.", "Scan product": "Scanner un produit", "Scan direct een streepjescode.": "Scanne un code-barres en un instant.", "Nieuwe dag: open TRECK": "Nouveau jour : ouvre TRECK", "Reeks van %d dagen": "Série de %d jours", "Log vandaag iets om hem te houden": "Note quelque chose aujourd'hui pour la garder", "Log iets om je reeks van %d dagen te houden": "Note quelque chose pour garder ta série de %d jours"],
+    "es": ["Trecky mist je": "Trecky te echa de menos", "Trecky is slapjes": "Trecky está sin fuerzas", "Trecky is opgeladen": "Trecky está a tope", "Open de app om je dag te zien": "Abre la app para ver tu día", "Tik om iets toe te voegen": "Toca para añadir comida", "kcal over": "kcal restantes", "kcal te veel": "kcal de más", "Wat je vandaag nog mag eten.": "Lo que aún puedes comer hoy.", "Scan product": "Escanear producto", "Scan direct een streepjescode.": "Escanea un código de barras al momento.", "Nieuwe dag: open TRECK": "Nuevo día: abre TRECK", "Reeks van %d dagen": "Racha de %d días", "Log vandaag iets om hem te houden": "Registra algo hoy para mantenerla", "Log iets om je reeks van %d dagen te houden": "Registra algo para mantener tu racha de %d días"],
+    "it": ["Trecky mist je": "A Trecky manchi", "Trecky is slapjes": "Trecky è un po' giù", "Trecky is opgeladen": "Trecky è carico", "Open de app om je dag te zien": "Apri l'app per vedere la tua giornata", "Tik om iets toe te voegen": "Tocca per aggiungere un alimento", "kcal over": "kcal rimaste", "kcal te veel": "kcal di troppo", "Wat je vandaag nog mag eten.": "Quello che puoi ancora mangiare oggi.", "Scan product": "Scansiona prodotto", "Scan direct een streepjescode.": "Scansiona subito un codice a barre.", "Nieuwe dag: open TRECK": "Nuovo giorno: apri TRECK", "Reeks van %d dagen": "Serie di %d giorni", "Log vandaag iets om hem te houden": "Registra qualcosa oggi per mantenerla", "Log iets om je reeks van %d dagen te houden": "Registra qualcosa per mantenere la serie di %d giorni"],
+    "pt": ["Trecky mist je": "Trecky está com saudade", "Trecky is slapjes": "Trecky está sem energia", "Trecky is opgeladen": "Trecky está com tudo", "Open de app om je dag te zien": "Abra o app para ver seu dia", "Tik om iets toe te voegen": "Toque para adicionar comida", "kcal over": "kcal restantes", "kcal te veel": "kcal a mais", "Wat je vandaag nog mag eten.": "Quanto você ainda pode comer hoje.", "Scan product": "Escanear produto", "Scan direct een streepjescode.": "Escaneie um código de barras na hora.", "Nieuwe dag: open TRECK": "Novo dia: abra o TRECK", "Reeks van %d dagen": "Sequência de %d dias", "Log vandaag iets om hem te houden": "Registre algo hoje para mantê-la", "Log iets om je reeks van %d dagen te houden": "Registre algo para manter sua sequência de %d dias"],
+    "pl": ["Trecky mist je": "Trecky tęskni za tobą", "Trecky is slapjes": "Trecky opada z sił", "Trecky is opgeladen": "Trecky jest naładowany", "Open de app om je dag te zien": "Otwórz aplikację, aby zobaczyć swój dzień", "Tik om iets toe te voegen": "Dotknij, aby dodać jedzenie", "kcal over": "kcal zostało", "kcal te veel": "kcal za dużo", "Wat je vandaag nog mag eten.": "Ile możesz dziś jeszcze zjeść.", "Scan product": "Zeskanuj produkt", "Scan direct een streepjescode.": "Od razu zeskanuj kod kreskowy.", "Nieuwe dag: open TRECK": "Nowy dzień: otwórz TRECK", "Reeks van %d dagen": "Seria: %d dni", "Log vandaag iets om hem te houden": "Zapisz coś dziś, aby ją utrzymać", "Log iets om je reeks van %d dagen te houden": "Zapisz coś, aby utrzymać serię (%d dni)"],
+    "sv": ["Trecky mist je": "Trecky saknar dig", "Trecky is slapjes": "Trecky är slö", "Trecky is opgeladen": "Trecky är laddad", "Open de app om je dag te zien": "Öppna appen för att se din dag", "Tik om iets toe te voegen": "Tryck för att lägga till mat", "kcal over": "kcal kvar", "kcal te veel": "kcal för mycket", "Wat je vandaag nog mag eten.": "Vad du fortfarande kan äta idag.", "Scan product": "Skanna produkt", "Scan direct een streepjescode.": "Skanna en streckkod direkt.", "Nieuwe dag: open TRECK": "Ny dag: öppna TRECK", "Reeks van %d dagen": "Svit på %d dagar", "Log vandaag iets om hem te houden": "Logga något idag för att behålla den", "Log iets om je reeks van %d dagen te houden": "Logga något för att behålla din svit på %d dagar"],
+    "da": ["Trecky mist je": "Trecky savner dig", "Trecky is slapjes": "Trecky er flad", "Trecky is opgeladen": "Trecky er ladet op", "Open de app om je dag te zien": "Åbn appen for at se din dag", "Tik om iets toe te voegen": "Tryk for at tilføje mad", "kcal over": "kcal tilbage", "kcal te veel": "kcal for meget", "Wat je vandaag nog mag eten.": "Hvad du stadig kan spise i dag.", "Scan product": "Scan produkt", "Scan direct een streepjescode.": "Scan en stregkode med det samme.", "Nieuwe dag: open TRECK": "Ny dag: åbn TRECK", "Reeks van %d dagen": "%d dage i træk", "Log vandaag iets om hem te houden": "Log noget i dag for at holde den", "Log iets om je reeks van %d dagen te houden": "Log noget for at holde din stime på %d dage"],
+    "nb": ["Trecky mist je": "Trecky savner deg", "Trecky is slapjes": "Trecky er slapp", "Trecky is opgeladen": "Trecky er ladet opp", "Open de app om je dag te zien": "Åpne appen for å se dagen din", "Tik om iets toe te voegen": "Trykk for å legge til mat", "kcal over": "kcal igjen", "kcal te veel": "kcal for mye", "Wat je vandaag nog mag eten.": "Hva du fortsatt kan spise i dag.", "Scan product": "Skann produkt", "Scan direct een streepjescode.": "Skann en strekkode med en gang.", "Nieuwe dag: open TRECK": "Ny dag: åpne TRECK", "Reeks van %d dagen": "%d dager på rad", "Log vandaag iets om hem te houden": "Logg noe i dag for å beholde den", "Log iets om je reeks van %d dagen te houden": "Logg noe for å beholde rekken på %d dager"],
+    "fi": ["Trecky mist je": "Trecky kaipaa sinua", "Trecky is slapjes": "Trecky on väsynyt", "Trecky is opgeladen": "Trecky on täynnä virtaa", "Open de app om je dag te zien": "Avaa sovellus nähdäksesi päiväsi", "Tik om iets toe te voegen": "Lisää ruokaa napauttamalla", "kcal over": "kcal jäljellä", "kcal te veel": "kcal liikaa", "Wat je vandaag nog mag eten.": "Paljonko voit vielä syödä tänään.", "Scan product": "Skannaa tuote", "Scan direct een streepjescode.": "Skannaa viivakoodi heti.", "Nieuwe dag: open TRECK": "Uusi päivä: avaa TRECK", "Reeks van %d dagen": "%d päivän putki", "Log vandaag iets om hem te houden": "Kirjaa jotain tänään, niin putki säilyy", "Log iets om je reeks van %d dagen te houden": "Kirjaa jotain, niin %d päivän putkesi säilyy"],
+    "tr": ["Trecky mist je": "Trecky seni özledi", "Trecky is slapjes": "Trecky'nin enerjisi azaldı", "Trecky is opgeladen": "Trecky enerji dolu", "Open de app om je dag te zien": "Gününü görmek için uygulamayı aç", "Tik om iets toe te voegen": "Yiyecek eklemek için dokun", "kcal over": "kcal kaldı", "kcal te veel": "kcal fazla", "Wat je vandaag nog mag eten.": "Bugün daha ne kadar yiyebileceğin.", "Scan product": "Ürün tara", "Scan direct een streepjescode.": "Hemen bir barkod tara.", "Nieuwe dag: open TRECK": "Yeni gün: TRECK'i aç", "Reeks van %d dagen": "%d günlük seri", "Log vandaag iets om hem te houden": "Seriyi korumak için bugün bir şey kaydet", "Log iets om je reeks van %d dagen te houden": "%d günlük serini korumak için bir şey kaydet"],
+    "ja": ["Trecky mist je": "Treckyがさみしがっています", "Trecky is slapjes": "Treckyは元気がありません", "Trecky is opgeladen": "Treckyは元気いっぱい", "Open de app om je dag te zien": "アプリを開いて今日の記録を確認", "Tik om iets toe te voegen": "タップして食事を追加", "kcal over": "kcal残り", "kcal te veel": "kcal超過", "Wat je vandaag nog mag eten.": "今日あと食べられる量。", "Scan product": "商品をスキャン", "Scan direct een streepjescode.": "バーコードをすぐにスキャン。", "Nieuwe dag: open TRECK": "新しい1日:TRECKを開こう", "Reeks van %d dagen": "%d日連続", "Log vandaag iets om hem te houden": "今日何か記録して継続しよう", "Log iets om je reeks van %d dagen te houden": "何か記録して%d日連続を守ろう"],
+    "ko": ["Trecky mist je": "Trecky가 보고 싶어해요", "Trecky is slapjes": "Trecky가 기운이 없어요", "Trecky is opgeladen": "Trecky가 충전 완료", "Open de app om je dag te zien": "앱을 열어 오늘 기록 보기", "Tik om iets toe te voegen": "탭해서 음식 추가", "kcal over": "kcal 남음", "kcal te veel": "kcal 초과", "Wat je vandaag nog mag eten.": "오늘 더 먹을 수 있는 양.", "Scan product": "제품 스캔", "Scan direct een streepjescode.": "바코드를 바로 스캔하세요.", "Nieuwe dag: open TRECK": "새로운 하루: TRECK 열기", "Reeks van %d dagen": "%d일 연속", "Log vandaag iets om hem te houden": "오늘 기록해서 유지하세요", "Log iets om je reeks van %d dagen te houden": "기록해서 %d일 연속을 지키세요"],
+    "zh": ["Trecky mist je": "Trecky 想你了", "Trecky is slapjes": "Trecky 没精神了", "Trecky is opgeladen": "Trecky 充满电了", "Open de app om je dag te zien": "打开应用查看今天", "Tik om iets toe te voegen": "点按添加内容", "kcal over": "kcal 剩余", "kcal te veel": "kcal 超出", "Wat je vandaag nog mag eten.": "今天还能吃多少。", "Scan product": "扫描产品", "Scan direct een streepjescode.": "直接扫描条形码。", "Nieuwe dag: open TRECK": "新的一天：打开 TRECK", "Reeks van %d dagen": "连续 %d 天", "Log vandaag iets om hem te houden": "今天记一条保住它", "Log iets om je reeks van %d dagen te houden": "记一条，保住 %d 天连续记录"],
+    "ar": ["Trecky mist je": "Trecky يشتاق إليك", "Trecky is slapjes": "Trecky متعب", "Trecky is opgeladen": "Trecky مشحون", "Open de app om je dag te zien": "افتح التطبيق لترى يومك", "Tik om iets toe te voegen": "اضغط لإضافة شيء", "kcal over": "kcal متبقية", "kcal te veel": "kcal زائدة", "Wat je vandaag nog mag eten.": "ما يمكنك أكله اليوم بعد.", "Scan product": "مسح منتج", "Scan direct een streepjescode.": "امسح باركود مباشرة.", "Nieuwe dag: open TRECK": "يوم جديد: افتح TRECK", "Reeks van %d dagen": "سلسلة من %d أيام", "Log vandaag iets om hem te houden": "سجّل شيئاً اليوم لتحتفظ بها", "Log iets om je reeks van %d dagen te houden": "سجّل شيئاً لتحتفظ بسلسلتك من %d أيام"],
+    "hi": ["Trecky mist je": "Trecky को आपकी याद आ रही है", "Trecky is slapjes": "Trecky सुस्त है", "Trecky is opgeladen": "Trecky चार्ज है", "Open de app om je dag te zien": "अपना दिन देखने के लिए ऐप खोलें", "Tik om iets toe te voegen": "कुछ जोड़ने के लिए टैप करें", "kcal over": "kcal बाकी", "kcal te veel": "kcal ज़्यादा", "Wat je vandaag nog mag eten.": "आज आप और कितना खा सकते हैं।", "Scan product": "प्रोडक्ट स्कैन", "Scan direct een streepjescode.": "सीधे बारकोड स्कैन करें।", "Nieuwe dag: open TRECK": "नया दिन: TRECK खोलें", "Reeks van %d dagen": "%d दिनों की स्ट्रीक", "Log vandaag iets om hem te houden": "इसे बनाए रखने के लिए आज कुछ लॉग करें", "Log iets om je reeks van %d dagen te houden": "अपनी %d दिनों की स्ट्रीक बचाने के लिए कुछ लॉग करें"],
+    "id": ["Trecky mist je": "Trecky kangen kamu", "Trecky is slapjes": "Trecky lemas", "Trecky is opgeladen": "Trecky terisi penuh", "Open de app om je dag te zien": "Buka aplikasi untuk melihat harimu", "Tik om iets toe te voegen": "Ketuk untuk menambahkan sesuatu", "kcal over": "kcal tersisa", "kcal te veel": "kcal kelebihan", "Wat je vandaag nog mag eten.": "Sisa jatah makanmu hari ini.", "Scan product": "Pindai produk", "Scan direct een streepjescode.": "Pindai barcode langsung.", "Nieuwe dag: open TRECK": "Hari baru: buka TRECK", "Reeks van %d dagen": "Streak %d hari", "Log vandaag iets om hem te houden": "Catat sesuatu hari ini untuk mempertahankannya", "Log iets om je reeks van %d dagen te houden": "Catat sesuatu untuk mempertahankan streak %d harimu"],
+    "ru": ["Trecky mist je": "Trecky скучает", "Trecky is slapjes": "Trecky вялый", "Trecky is opgeladen": "Trecky заряжен", "Open de app om je dag te zien": "Открой приложение, чтобы увидеть свой день", "Tik om iets toe te voegen": "Нажми, чтобы добавить", "kcal over": "kcal осталось", "kcal te veel": "kcal сверх", "Wat je vandaag nog mag eten.": "Что тебе ещё можно съесть сегодня.", "Scan product": "Сканировать продукт", "Scan direct een streepjescode.": "Сразу отсканировать штрихкод.", "Nieuwe dag: open TRECK": "Новый день: открой TRECK", "Reeks van %d dagen": "Серия: %d дней", "Log vandaag iets om hem te houden": "Запиши что-нибудь сегодня, чтобы сохранить", "Log iets om je reeks van %d dagen te houden": "Запиши что-нибудь, чтобы сохранить серию из %d дней"],
+]
+// i18n:eind
+// Systeem- of app-taal van iOS; onbekend = Engels.
+private func systaal() -> String {
+    for p in Locale.preferredLanguages {
+        var c = String(p.prefix(2)); if c == "no" || c == "nn" { c = "nb" }
+        if c == "nl" || talen[c] != nil { return c }
+    }
+    return "en"
+}
+private func T(_ nl: String, _ l: String) -> String { l == "nl" ? nl : talen[l]?[nl] ?? talen["en"]?[nl] ?? nl }
+private func la(_ nl: Bool) -> String { if nl { return "nl" }; let s = systaal(); return s == "nl" ? "en" : s }
 private func dag(_ t: Date) -> String {
     let f = DateFormatter(); f.calendar = Calendar(identifier: .gregorian); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd"
     return f.string(from: t)
@@ -23,11 +56,11 @@ private func stemming(_ p: Pakket, _ now: Date) -> String {
     let nu = max(0, e - 20 * max(0, gemist))
     return nu < 20 ? "verdrietig" : nu < 40 ? "sip" : nu < 70 ? "neutraal" : nu < 90 ? "blij" : "opgeladen"
 }
-private func zin(_ stem: String, _ nl: Bool) -> String? {
+private func zin(_ stem: String, _ l: String) -> String? {
     switch stem {
-    case "verdrietig": return nl ? "Trecky mist je" : "Trecky misses you"
-    case "sip": return nl ? "Trecky is slapjes" : "Trecky is running low"
-    case "opgeladen": return nl ? "Trecky is opgeladen" : "Trecky is charged"
+    case "verdrietig": return T("Trecky mist je", l)
+    case "sip": return T("Trecky is slapjes", l)
+    case "opgeladen": return T("Trecky is opgeladen", l)
     default: return nil
     }
 }
@@ -43,13 +76,13 @@ struct Trecky: View {
 private func lees(_ now: Date) -> Entry {
     let s = Gedeeld.lees()
     guard let p = try? JSONDecoder().decode(Pakket.self, from: Data(s.utf8)), p.g > 0 else {
-        return Entry(date: now, k: 0, g: 0, nl: Locale.preferredLanguages.first?.hasPrefix("nl") ?? true, leeg: true)
+        return Entry(date: now, k: 0, g: 0, taal: systaal(), leeg: true)
     }
-    return Entry(date: now, k: p.d == dag(now) ? p.k : 0, g: p.g, nl: p.l != "en", leeg: false, stem: stemming(p, now))
+    return Entry(date: now, k: p.d == dag(now) ? p.k : 0, g: p.g, taal: p.ui ?? (p.l == "en" ? "en" : "nl"), leeg: false, stem: stemming(p, now))
 }
 
 struct Provider: TimelineProvider {
-    func placeholder(in context: Context) -> Entry { Entry(date: Date(), k: 1250, g: 2100, nl: true, leeg: false, stem: "blij") }
+    func placeholder(in context: Context) -> Entry { Entry(date: Date(), k: 1250, g: 2100, taal: systaal(), leeg: false, stem: "blij") }
     func getSnapshot(in context: Context, completion: @escaping (Entry) -> Void) { completion(context.isPreview ? placeholder(in: context) : lees(Date())) }
     func getTimeline(in context: Context, completion: @escaping (Timeline<Entry>) -> Void) {
         let now = Date(), morgen = Calendar.current.startOfDay(for: now.addingTimeInterval(86400))
@@ -69,7 +102,7 @@ struct Ring: View {
                 .stroke(over < 0 ? Color.red : accent, style: StrokeStyle(lineWidth: 9, lineCap: .round)).rotationEffect(.degrees(-90))
             VStack(spacing: 0) {
                 Text("\(abs(over))").font(.system(size: 24, weight: .bold, design: .rounded)).minimumScaleFactor(0.5).lineLimit(1)
-                Text(over >= 0 ? (e.nl ? "kcal over" : "kcal left") : (e.nl ? "te veel" : "kcal over")).font(.system(size: 11)).foregroundColor(.secondary)
+                Text(over >= 0 ? T("kcal over", e.taal) : T("kcal te veel", e.taal)).font(.system(size: 11)).foregroundColor(.secondary)
             }.padding(.horizontal, 10)
         }
     }
@@ -83,7 +116,7 @@ struct WidgetView: View {
             if e.leeg {
                 VStack(alignment: .leading, spacing: 6) {
                     Trecky().frame(width: 56, height: 56)
-                    Text(e.nl ? "Open de app om je dag te zien" : "Open the app to see your day").font(.system(size: 13))
+                    Text(T("Open de app om je dag te zien", e.taal)).font(.system(size: 13))
                 }
             } else if family == .systemMedium {
                 HStack(spacing: 12) {
@@ -91,7 +124,7 @@ struct WidgetView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("TRECK").font(.system(size: 15, weight: .heavy)).foregroundColor(accent)
                         Text("\(e.k) / \(e.g) kcal").font(.system(size: 16, weight: .semibold)).minimumScaleFactor(0.7).lineLimit(1)
-                        Text(zin(e.stem, e.nl) ?? (e.nl ? "Tik om iets toe te voegen" : "Tap to add food")).font(.system(size: 11)).foregroundColor(.secondary).lineLimit(2)
+                        Text(zin(e.stem, e.taal) ?? T("Tik om iets toe te voegen", e.taal)).font(.system(size: 11)).foregroundColor(.secondary).lineLimit(2)
                     }
                     Spacer(minLength: 0)
                     Trecky(stem: e.stem).frame(width: 76, height: 76)
@@ -101,7 +134,7 @@ struct WidgetView: View {
                     Trecky(stem: e.stem).frame(maxHeight: 74)
                     let over = e.g - e.k
                     Text("\(abs(over))").font(.system(size: 24, weight: .bold, design: .rounded)).minimumScaleFactor(0.6).lineLimit(1)
-                    Text(over >= 0 ? (e.nl ? "kcal over" : "kcal left") : (e.nl ? "kcal te veel" : "kcal over")).font(.system(size: 11)).foregroundColor(.secondary)
+                    Text(over >= 0 ? T("kcal over", e.taal) : T("kcal te veel", e.taal)).font(.system(size: 11)).foregroundColor(.secondary)
                     ProgressView(value: min(1, Double(e.k) / Double(max(1, e.g)))).tint(over < 0 ? Color.red : accent)
                 }
             }
@@ -121,7 +154,7 @@ struct TRECKWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "TRECKWidget", provider: Provider()) { WidgetView(e: $0) }
             .configurationDisplayName("TRECK")
-            .description(Locale.preferredLanguages.first?.hasPrefix("nl") ?? true ? "Wat je vandaag nog mag eten." : "What you can still eat today.")
+            .description(T("Wat je vandaag nog mag eten.", systaal()))
             .supportedFamilies([.systemSmall, .systemMedium])
     }
 }
@@ -135,13 +168,13 @@ struct ScanProvider: TimelineProvider {
 }
 struct ScanView: View {
     var body: some View {
-        let nl = Locale.preferredLanguages.first?.hasPrefix("nl") ?? true
+        let taal = systaal()
         VStack(spacing: 6) {
             HStack(spacing: 4) {
                 Trecky(stem: lees(Date()).stem).frame(width: 64, height: 64)
                 Image(systemName: "barcode.viewfinder").font(.system(size: 36, weight: .semibold)).foregroundColor(accent)
             }
-            Text(nl ? "Scan product" : "Scan product").font(.system(size: 14, weight: .semibold))
+            Text(T("Scan product", taal)).font(.system(size: 14, weight: .semibold))
         }
         .widgetURL(URL(string: "treck://scan"))
         .widgetBackground()
@@ -150,8 +183,8 @@ struct ScanView: View {
 struct TRECKScanWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "TRECKScanWidget", provider: ScanProvider()) { _ in ScanView() }
-            .configurationDisplayName(Locale.preferredLanguages.first?.hasPrefix("nl") ?? true ? "TRECK scanner" : "TRECK scanner")
-            .description(Locale.preferredLanguages.first?.hasPrefix("nl") ?? true ? "Scan direct een streepjescode." : "Scan a barcode right away.")
+            .configurationDisplayName("TRECK scanner")
+            .description(T("Scan direct een streepjescode.", systaal()))
             .supportedFamilies([.systemSmall])
     }
 }
@@ -190,12 +223,12 @@ struct LiveLock: View {
         HStack(spacing: 14) {
             Trecky(stem: oud ? "neutraal" : "sip").frame(width: 48, height: 48)
             if oud {
-                Text(s.nl ? "Nieuwe dag: open TRECK" : "New day: open TRECK").font(.system(size: 15, weight: .semibold))
+                Text(T("Nieuwe dag: open TRECK", la(s.nl))).font(.system(size: 15, weight: .semibold))
                 Spacer(minLength: 0)
             } else {
                 VStack(alignment: .leading, spacing: 2) {
-                    Label(s.nl ? "Reeks van \(s.s) dagen" : "\(s.s)-day streak", systemImage: "flame.fill").font(.system(size: 17, weight: .bold, design: .rounded)).foregroundColor(accent)
-                    Text(s.nl ? "Log vandaag iets om hem te houden" : "Log something today to keep it").font(.system(size: 13)).foregroundColor(.secondary)
+                    Label(String(format: T("Reeks van %d dagen", la(s.nl)), s.s), systemImage: "flame.fill").font(.system(size: 17, weight: .bold, design: .rounded)).foregroundColor(accent)
+                    Text(T("Log vandaag iets om hem te houden", la(s.nl))).font(.system(size: 13)).foregroundColor(.secondary)
                 }
                 Spacer(minLength: 0)
                 LiveTijd(d: d).font(.system(size: 20, weight: .bold, design: .rounded)).frame(width: 90)
@@ -213,7 +246,7 @@ struct TRECKLive: Widget {
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) { Trecky(stem: "sip").frame(width: 44, height: 44).padding(.leading, 4) }
                 DynamicIslandExpandedRegion(.trailing) { LiveTijd(d: c.attributes.d).font(.system(size: 20, weight: .bold, design: .rounded)).frame(width: 90) }
-                DynamicIslandExpandedRegion(.bottom) { Text(c.state.nl ? "Log iets om je reeks van \(c.state.s) dagen te houden" : "Log something to keep your \(c.state.s)-day streak").font(.system(size: 13)) }
+                DynamicIslandExpandedRegion(.bottom) { Text(String(format: T("Log iets om je reeks van %d dagen te houden", la(c.state.nl)), c.state.s)).font(.system(size: 13)) }
             } compactLeading: {
                 Image(systemName: "flame.fill").foregroundColor(accent)
             } compactTrailing: {

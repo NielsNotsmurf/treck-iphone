@@ -1,0 +1,8 @@
+"CFBundleDisplayName" = "TRECK";
+"NSCameraUsageDescription" = "TRECK utilise l'appareil photo pour photographier ton repas ou ton frigo.";
+"NSMicrophoneUsageDescription" = "TRECK utilise le micro pour que tu puisses dire ce que tu as mangé.";
+"NSPhotoLibraryUsageDescription" = "TRECK utilise tes photos quand tu choisis une photo de ton repas.";
+"NSFaceIDUsageDescription" = "TRECK utilise Face ID pour déverrouiller l'app si tu actives le verrouillage.";
+"NSHealthShareUsageDescription" = "TRECK lit ton énergie active, ton énergie au repos et ton poids dans Santé pour afficher ta dépense quotidienne et l'évolution de ton poids.";
+"NSHealthUpdateUsageDescription" = "TRECK n'écrit rien dans Santé.";
+"NSBluetoothAlwaysUsageDescription" = "TRECK utilise le Bluetooth pour lire ton poids sur ta balance connectée.";

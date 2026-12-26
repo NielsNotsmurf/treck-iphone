@@ -1,0 +1,8 @@
+"CFBundleDisplayName" = "TRECK";
+"NSCameraUsageDescription" = "TRECK आपके खाने या फ़्रिज की फ़ोटो लेने के लिए कैमरा इस्तेमाल करता है।";
+"NSMicrophoneUsageDescription" = "TRECK आपने क्या खाया यह बोलकर दर्ज करने के लिए माइक्रोफ़ोन इस्तेमाल करता है।";
+"NSPhotoLibraryUsageDescription" = "जब आप अपने खाने की फ़ोटो चुनते हैं, तो TRECK आपकी फ़ोटो इस्तेमाल करता है।";
+"NSFaceIDUsageDescription" = "अगर आप ऐप लॉक चालू करें, तो TRECK ऐप अनलॉक करने के लिए Face ID इस्तेमाल करता है।";
+"NSHealthShareUsageDescription" = "TRECK आपका रोज़ का खर्च और वज़न ट्रेंड दिखाने के लिए Health से सक्रिय ऊर्जा, आराम की ऊर्जा और वज़न पढ़ता है।";
+"NSHealthUpdateUsageDescription" = "TRECK Health में कुछ नहीं लिखता।";
+"NSBluetoothAlwaysUsageDescription" = "TRECK आपकी स्मार्ट वज़न मशीन से वज़न पढ़ने के लिए Bluetooth इस्तेमाल करता है।";

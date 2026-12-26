@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- gemaakt door TRECK/scripts/i18n-native.mjs -->
+<resources>
+    <string name="trecky_mist">Trecky kangen kamu</string>
+    <string name="trecky_sip">Trecky lemas</string>
+    <string name="trecky_opgeladen">Trecky terisi penuh</string>
+    <string name="w_open">Buka aplikasi untuk melihat harimu</string>
+    <string name="w_over">kcal tersisa</string>
+    <string name="w_teveel">kcal kelebihan</string>
+    <string name="w_gegeten">Sudah dimakan</string>
+    <string name="widget_desc">Sisa jatah makanmu hari ini.</string>
+</resources>

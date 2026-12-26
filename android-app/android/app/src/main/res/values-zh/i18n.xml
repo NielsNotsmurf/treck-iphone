@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- gemaakt door TRECK/scripts/i18n-native.mjs -->
+<resources>
+    <string name="trecky_mist">Trecky 想你了</string>
+    <string name="trecky_sip">Trecky 没精神了</string>
+    <string name="trecky_opgeladen">Trecky 充满电了</string>
+    <string name="w_open">打开应用查看今天</string>
+    <string name="w_over">kcal 剩余</string>
+    <string name="w_teveel">kcal 超出</string>
+    <string name="w_gegeten">已吃</string>
+    <string name="widget_desc">今天还能吃多少。</string>
+</resources>

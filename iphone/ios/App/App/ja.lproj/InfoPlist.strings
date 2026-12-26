@@ -1,0 +1,8 @@
+"CFBundleDisplayName" = "TRECK";
+"NSCameraUsageDescription" = "TRECKは食事や冷蔵庫の写真を撮るためにカメラを使用します。";
+"NSMicrophoneUsageDescription" = "TRECKは食べたものを音声で入力するためにマイクを使用します。";
+"NSPhotoLibraryUsageDescription" = "TRECKは食事の写真を選ぶときに写真ライブラリを使用します。";
+"NSFaceIDUsageDescription" = "TRECKはアプリロックをオンにした場合、解除にFace IDを使用します。";
+"NSHealthShareUsageDescription" = "TRECKは1日の消費量と体重の推移を表示するため、ヘルスケアからアクティブエネルギー、安静時エネルギー、体重を読み取ります。";
+"NSHealthUpdateUsageDescription" = "TRECKはヘルスケアに何も書き込みません。";
+"NSBluetoothAlwaysUsageDescription" = "TRECKはスマート体重計から体重を読み取るためにBluetoothを使用します。";

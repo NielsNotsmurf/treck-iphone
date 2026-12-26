@@ -4,5 +4,4 @@
     <string name="title_activity_main">TRECK</string>
     <string name="package_name">nl.nielsscholtes.treck</string>
     <string name="custom_url_scheme">nl.nielsscholtes.treck</string>
-    <string name="widget_desc">Wat je vandaag nog mag eten</string>
 </resources>

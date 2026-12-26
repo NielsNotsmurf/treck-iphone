@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- gemaakt door TRECK/scripts/i18n-native.mjs -->
+<resources>
+    <string name="trecky_mist">Trecky가 보고 싶어해요</string>
+    <string name="trecky_sip">Trecky가 기운이 없어요</string>
+    <string name="trecky_opgeladen">Trecky가 충전 완료</string>
+    <string name="w_open">앱을 열어 오늘 기록 보기</string>
+    <string name="w_over">kcal 남음</string>
+    <string name="w_teveel">kcal 초과</string>
+    <string name="w_gegeten">먹음</string>
+    <string name="widget_desc">오늘 더 먹을 수 있는 양.</string>
+</resources>

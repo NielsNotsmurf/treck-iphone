@@ -1,0 +1,8 @@
+"CFBundleDisplayName" = "TRECK";
+"NSCameraUsageDescription" = "TRECK использует камеру, чтобы сфотографировать твою еду или холодильник.";
+"NSMicrophoneUsageDescription" = "TRECK использует микрофон, чтобы ты мог надиктовать, что ел.";
+"NSPhotoLibraryUsageDescription" = "TRECK использует твои фото, когда ты выбираешь фото еды.";
+"NSFaceIDUsageDescription" = "TRECK использует Face ID для разблокировки приложения, если включена блокировка.";
+"NSHealthShareUsageDescription" = "TRECK читает активную энергию, энергию покоя и вес из «Здоровья», чтобы показывать дневной расход и тренд веса.";
+"NSHealthUpdateUsageDescription" = "TRECK ничего не записывает в «Здоровье».";
+"NSBluetoothAlwaysUsageDescription" = "TRECK использует Bluetooth, чтобы считывать вес с твоих умных весов.";

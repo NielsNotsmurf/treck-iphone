@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- gemaakt door TRECK/scripts/i18n-native.mjs -->
+<resources>
+    <string name="trecky_mist">Trecky saknar dig</string>
+    <string name="trecky_sip">Trecky är slö</string>
+    <string name="trecky_opgeladen">Trecky är laddad</string>
+    <string name="w_open">Öppna appen för att se din dag</string>
+    <string name="w_over">kcal kvar</string>
+    <string name="w_teveel">kcal för mycket</string>
+    <string name="w_gegeten">Ätit</string>
+    <string name="widget_desc">Vad du fortfarande kan äta idag.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- gemaakt door TRECK/scripts/i18n-native.mjs -->
+<resources>
+    <string name="trecky_mist">Trecky seni özledi</string>
+    <string name="trecky_sip">Trecky\'nin enerjisi azaldı</string>
+    <string name="trecky_opgeladen">Trecky enerji dolu</string>
+    <string name="w_open">Gününü görmek için uygulamayı aç</string>
+    <string name="w_over">kcal kaldı</string>
+    <string name="w_teveel">kcal fazla</string>
+    <string name="w_gegeten">Yenen</string>
+    <string name="widget_desc">Bugün daha ne kadar yiyebileceğin.</string>
+</resources>

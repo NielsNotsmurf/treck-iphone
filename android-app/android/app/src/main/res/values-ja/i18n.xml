@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- gemaakt door TRECK/scripts/i18n-native.mjs -->
+<resources>
+    <string name="trecky_mist">Treckyがさみしがっています</string>
+    <string name="trecky_sip">Treckyは元気がありません</string>
+    <string name="trecky_opgeladen">Treckyは元気いっぱい</string>
+    <string name="w_open">アプリを開いて今日の記録を確認</string>
+    <string name="w_over">kcal残り</string>
+    <string name="w_teveel">kcal超過</string>
+    <string name="w_gegeten">食べた</string>
+    <string name="widget_desc">今日あと食べられる量。</string>
+</resources>

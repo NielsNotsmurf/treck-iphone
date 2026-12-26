@@ -1,0 +1,8 @@
+"CFBundleDisplayName" = "TRECK";
+"NSCameraUsageDescription" = "TRECK 使用相机拍摄你的食物或冰箱照片。";
+"NSMicrophoneUsageDescription" = "TRECK 使用麦克风录下你吃了什么。";
+"NSPhotoLibraryUsageDescription" = "当你选择食物照片时，TRECK 会使用你的照片。";
+"NSFaceIDUsageDescription" = "当你开启应用锁时，TRECK 使用 Face ID 解锁应用。";
+"NSHealthShareUsageDescription" = "TRECK 从健康应用读取你的活动能量、静息能量和体重，用于显示每日消耗和体重趋势。";
+"NSHealthUpdateUsageDescription" = "TRECK 不会向健康应用写入任何内容。";
+"NSBluetoothAlwaysUsageDescription" = "TRECK 使用蓝牙从智能体重秤读取你的体重。";

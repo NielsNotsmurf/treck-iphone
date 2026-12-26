@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- gemaakt door TRECK/scripts/i18n-native.mjs -->
+<resources>
+    <string name="trecky_mist">Trecky يشتاق إليك</string>
+    <string name="trecky_sip">Trecky متعب</string>
+    <string name="trecky_opgeladen">Trecky مشحون</string>
+    <string name="w_open">افتح التطبيق لترى يومك</string>
+    <string name="w_over">kcal متبقية</string>
+    <string name="w_teveel">kcal زائدة</string>
+    <string name="w_gegeten">المأكول</string>
+    <string name="widget_desc">ما يمكنك أكله اليوم بعد.</string>
+</resources>

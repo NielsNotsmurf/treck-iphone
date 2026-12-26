@@ -1,0 +1,8 @@
+"CFBundleDisplayName" = "TRECK";
+"NSCameraUsageDescription" = "يستخدم TRECK الكاميرا لالتقاط صورة لطعامك أو ثلاجتك.";
+"NSMicrophoneUsageDescription" = "يستخدم TRECK الميكروفون لتقول ما أكلته.";
+"NSPhotoLibraryUsageDescription" = "يستخدم TRECK صورك عندما تختار صورة لطعامك.";
+"NSFaceIDUsageDescription" = "يستخدم TRECK ‏Face ID لفتح التطبيق إذا فعّلت قفل التطبيق.";
+"NSHealthShareUsageDescription" = "يقرأ TRECK طاقتك النشطة وطاقة الراحة ووزنك من تطبيق الصحة ليعرض استهلاكك اليومي واتجاه وزنك.";
+"NSHealthUpdateUsageDescription" = "لا يكتب TRECK أي شيء في تطبيق الصحة.";
+"NSBluetoothAlwaysUsageDescription" = "يستخدم TRECK ‏Bluetooth لقراءة وزنك من ميزانك الذكي.";

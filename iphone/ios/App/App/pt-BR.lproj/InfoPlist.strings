@@ -1,0 +1,8 @@
+"CFBundleDisplayName" = "TRECK";
+"NSCameraUsageDescription" = "O TRECK usa a câmera para fotografar sua comida ou geladeira.";
+"NSMicrophoneUsageDescription" = "O TRECK usa o microfone para você falar o que comeu.";
+"NSPhotoLibraryUsageDescription" = "O TRECK usa suas fotos quando você escolhe uma foto da comida.";
+"NSFaceIDUsageDescription" = "O TRECK usa o Face ID para desbloquear o app quando você ativa o bloqueio.";
+"NSHealthShareUsageDescription" = "O TRECK lê energia ativa, energia em repouso e peso do Saúde para mostrar seu gasto diário e a tendência de peso.";
+"NSHealthUpdateUsageDescription" = "O TRECK não grava nada no Saúde.";
+"NSBluetoothAlwaysUsageDescription" = "O TRECK usa Bluetooth para ler seu peso da balança inteligente.";

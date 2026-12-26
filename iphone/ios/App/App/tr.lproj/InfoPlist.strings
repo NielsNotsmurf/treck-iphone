@@ -1,0 +1,8 @@
+"CFBundleDisplayName" = "TRECK";
+"NSCameraUsageDescription" = "TRECK, yemeğinin veya buzdolabının fotoğrafını çekmek için kamerayı kullanır.";
+"NSMicrophoneUsageDescription" = "TRECK, ne yediğini sesli söyleyebilmen için mikrofonu kullanır.";
+"NSPhotoLibraryUsageDescription" = "TRECK, yemeğinin fotoğrafını seçtiğinde fotoğraflarını kullanır.";
+"NSFaceIDUsageDescription" = "TRECK, uygulama kilidini açtığında uygulamanın kilidini Face ID ile açar.";
+"NSHealthShareUsageDescription" = "TRECK, günlük harcamanı ve kilo eğilimini göstermek için Sağlık'tan aktif enerji, dinlenme enerjisi ve kilonu okur.";
+"NSHealthUpdateUsageDescription" = "TRECK Sağlık'a hiçbir şey yazmaz.";
+"NSBluetoothAlwaysUsageDescription" = "TRECK, akıllı tartından kilonu okumak için Bluetooth kullanır.";

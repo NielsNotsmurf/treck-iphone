@@ -1,0 +1,8 @@
+"CFBundleDisplayName" = "TRECK";
+"NSCameraUsageDescription" = "TRECK은 음식이나 냉장고 사진을 찍기 위해 카메라를 사용합니다.";
+"NSMicrophoneUsageDescription" = "TRECK은 먹은 음식을 말로 입력할 수 있도록 마이크를 사용합니다.";
+"NSPhotoLibraryUsageDescription" = "TRECK은 음식 사진을 선택할 때 사진을 사용합니다.";
+"NSFaceIDUsageDescription" = "TRECK은 앱 잠금을 켜면 잠금 해제에 Face ID를 사용합니다.";
+"NSHealthShareUsageDescription" = "TRECK은 일일 소모량과 체중 추이를 보여주기 위해 건강 앱에서 활동 에너지, 휴식 에너지, 체중을 읽습니다.";
+"NSHealthUpdateUsageDescription" = "TRECK은 건강 앱에 아무것도 기록하지 않습니다.";
+"NSBluetoothAlwaysUsageDescription" = "TRECK은 스마트 체중계에서 체중을 읽기 위해 Bluetooth를 사용합니다.";
