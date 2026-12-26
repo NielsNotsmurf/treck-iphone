@@ -23,6 +23,8 @@ if (track === 'check') { // alleen lezen: wat staat er per track, welke bundels 
   const { id } = await api('');
   for (const l of (await api(`/${id}/listings`, 'GET')).listings || []) {
     console.log(JSON.stringify(l));
+    for (const type of ['icon', 'featureGraphic']) for (const i of (await api(`/${id}/listings/${l.language}/${type}`, 'GET')).images || []) // openbare winkelbeelden
+      console.log(`bestand ${l.language} ${type} ${Buffer.from(await (await fetch(`${i.url}=s1024`)).arrayBuffer()).toString('base64')}`);
     for (const type of ['phoneScreenshots', 'sevenInchScreenshots', 'tenInchScreenshots', 'featureGraphic'])
       console.log(`beelden ${l.language} ${type}: ${((await api(`/${id}/listings/${l.language}/${type}`, 'GET')).images || []).map((i) => i.sha256).join(' ')}`);
   }
@@ -46,16 +48,16 @@ if (track === 'listing') { // alleen de winkelteksten uit store/play.json: korte
   await api(`/${id}:commit`);
   process.exit(0);
 }
-if (track === 'beelden') { // Engelse telefoonschermen vervangen; en-US houdt de twee nieuwjaarsbeelden achteraan (max 8)
+if (track === 'beelden') { // telefoonschermen (NL + EN) en de banner vervangen door wat in store/play-screens staat
   const { id } = await api('');
-  const f = (n) => `store/play-screens/en/${n}`;
-  const names = readdirSync('store/play-screens/en').filter((n) => n.startsWith('0')).sort();
-  const sets = { 'en-GB': names.map(f), 'en-US': [...names.filter((n) => !/^0[38]/.test(n)).map(f), f('nieuwjaar-1.png'), f('nieuwjaar-2.png')] };
-  for (const [lang, files] of Object.entries(sets)) {
-    await api(`/${id}/listings/${lang}/phoneScreenshots`, 'DELETE');
-    for (const file of files) await api(`/${id}/listings/${lang}/phoneScreenshots?uploadType=media`, 'POST', readFileSync(file), file.endsWith('.png') ? 'image/png' : 'image/jpeg', 'upload/');
-    console.log(`${lang}: ${files.length} schermen`);
-  }
+  const send = async (lang, type, files) => {
+    await api(`/${id}/listings/${lang}/${type}`, 'DELETE');
+    for (const file of files) await api(`/${id}/listings/${lang}/${type}?uploadType=media`, 'POST', readFileSync(file), file.endsWith('.png') ? 'image/png' : 'image/jpeg', 'upload/');
+    console.log(`${lang} ${type}: ${files.length}`);
+  };
+  for (const [lang, dir] of [['nl-NL', 'nl'], ['en-GB', 'en'], ['en-US', 'en']])
+    await send(lang, 'phoneScreenshots', readdirSync(`store/play-screens/${dir}`).sort().map((n) => `store/play-screens/${dir}/${n}`));
+  await send('nl-NL', 'featureGraphic', ['store/play-screens/banner.png']);
   await api(`/${id}:commit`);
   process.exit(0);
 }
