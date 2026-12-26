@@ -200,7 +200,7 @@ for (const v of versions.slice(0, 1)) {
     for (const s of (await api('GET', `appStoreVersionLocalizations/${l.id}/appScreenshotSets?include=appScreenshots&limit=20`)).data)
       console.log(`  schermen ${s.attributes.screenshotDisplayType}: ${s.relationships.appScreenshots.data?.length ?? '?'} ${(await api('GET', `appScreenshotSets/${s.id}/appScreenshots`)).data.map((x) => x.attributes.fileName).join(', ')}`);
     for (const s of (await api('GET', `appStoreVersionLocalizations/${l.id}/appPreviewSets`)).data)
-      console.log(`  video ${s.attributes.previewType}: ${(await api('GET', `appPreviewSets/${s.id}/appPreviews`)).data.map((x) => x.attributes.fileName).join(', ')}`);
+      console.log(`  video ${s.attributes.previewType}: ${(await api('GET', `appPreviewSets/${s.id}/appPreviews`)).data.map((x) => `${x.attributes.fileName} [${x.attributes.videoDeliveryState?.state || x.attributes.assetDeliveryState?.state}]`).join(', ')}`);
   }
 }
 for (const i of (await api('GET', `apps/${app.id}/appInfos`)).data)
