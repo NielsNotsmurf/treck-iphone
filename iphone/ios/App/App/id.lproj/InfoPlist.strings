@@ -1,0 +1,8 @@
+"CFBundleDisplayName" = "TRECK";
+"NSCameraUsageDescription" = "TRECK memakai kamera untuk memotret makanan atau kulkasmu.";
+"NSMicrophoneUsageDescription" = "TRECK memakai mikrofon agar kamu bisa mengucapkan apa yang kamu makan.";
+"NSPhotoLibraryUsageDescription" = "TRECK memakai fotomu saat kamu memilih foto makanan.";
+"NSFaceIDUsageDescription" = "TRECK memakai Face ID untuk membuka kunci aplikasi jika kamu mengaktifkan kunci aplikasi.";
+"NSHealthShareUsageDescription" = "TRECK membaca energi aktif, energi istirahat, dan berat dari Kesehatan untuk menampilkan pemakaian harian dan tren beratmu.";
+"NSHealthUpdateUsageDescription" = "TRECK tidak menulis apa pun ke Kesehatan.";
+"NSBluetoothAlwaysUsageDescription" = "TRECK memakai Bluetooth untuk membaca beratmu dari timbangan pintar.";

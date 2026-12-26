@@ -1,0 +1,8 @@
+"CFBundleDisplayName" = "TRECK";
+"NSCameraUsageDescription" = "TRECK bruger kameraet til at tage et billede af din mad eller dit køleskab.";
+"NSMicrophoneUsageDescription" = "TRECK bruger mikrofonen, så du kan indtale, hvad du har spist.";
+"NSPhotoLibraryUsageDescription" = "TRECK bruger dine billeder, når du vælger et billede af din mad.";
+"NSFaceIDUsageDescription" = "TRECK bruger Face ID til at låse appen op, når du slår applåsen til.";
+"NSHealthShareUsageDescription" = "TRECK læser aktiv energi, hvileenergi og vægt fra Sundhed for at vise dit dagsforbrug og din vægttrend.";
+"NSHealthUpdateUsageDescription" = "TRECK skriver intet til Sundhed.";
+"NSBluetoothAlwaysUsageDescription" = "TRECK bruger Bluetooth til at aflæse din vægt fra din smarte vægt.";

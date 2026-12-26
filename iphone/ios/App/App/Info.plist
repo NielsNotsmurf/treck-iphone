@@ -8,8 +8,26 @@
 	<string>en</string>
 	<key>CFBundleLocalizations</key>
 	<array>
+		<string>ar</string>
+		<string>da</string>
+		<string>de</string>
 		<string>en</string>
+		<string>es</string>
+		<string>fi</string>
+		<string>fr</string>
+		<string>hi</string>
+		<string>id</string>
+		<string>it</string>
+		<string>ja</string>
+		<string>ko</string>
+		<string>nb</string>
 		<string>nl</string>
+		<string>pl</string>
+		<string>pt-BR</string>
+		<string>ru</string>
+		<string>sv</string>
+		<string>tr</string>
+		<string>zh-Hans</string>
 	</array>
 	<key>NSCameraUsageDescription</key>
 	<string>TRECK uses the camera to take a photo of your food or fridge.</string>

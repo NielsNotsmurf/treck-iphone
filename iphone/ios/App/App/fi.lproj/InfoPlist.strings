@@ -1,0 +1,8 @@
+"CFBundleDisplayName" = "TRECK";
+"NSCameraUsageDescription" = "TRECK käyttää kameraa ruoan tai jääkaapin kuvaamiseen.";
+"NSMicrophoneUsageDescription" = "TRECK käyttää mikrofonia, jotta voit sanella, mitä olet syönyt.";
+"NSPhotoLibraryUsageDescription" = "TRECK käyttää kuviasi, kun valitset kuvan ruoastasi.";
+"NSFaceIDUsageDescription" = "TRECK käyttää Face ID:tä sovelluksen avaamiseen, kun otat sovelluslukon käyttöön.";
+"NSHealthShareUsageDescription" = "TRECK lukee aktiivisen energian, lepoenergian ja painon Terveys-apista näyttääkseen päivittäisen kulutuksen ja painon kehityksen.";
+"NSHealthUpdateUsageDescription" = "TRECK ei kirjoita mitään Terveys-appiin.";
+"NSBluetoothAlwaysUsageDescription" = "TRECK käyttää Bluetoothia painon lukemiseen älyvaa'asta.";
