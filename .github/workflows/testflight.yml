@@ -13,18 +13,19 @@ jobs:
       ISSUER: ${{ secrets.ASC_ISSUER_ID }}
       TEAM: ${{ secrets.APPLE_TEAM_ID || vars.APPLE_TEAM_ID }} # 22 dec: Team ID is niet geheim, mag ook als Variable
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
       - name: Nieuwste Xcode kiezen
         run: |
           X=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1); sudo xcode-select -s "$X"; xcodebuild -version
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: '22' }
+      - run: npm ci && npx cap sync ios
       - name: Sleutel klaarzetten
         env: { ASC_KEY: '${{ secrets.ASC_KEY }}' }
         run: |
           for v in ASC_KEY KEY_ID ISSUER TEAM; do [ -n "${!v}" ] || { echo "::error::GitHub-secret voor $v ontbreekt (zie docs/TESTFLIGHT.md)"; exit 1; }; done
           printf '%s\n' "$ASC_KEY" > "$RUNNER_TEMP/asc.p8"
-      - run: npm ci && npx cap sync ios
       # 3 dec (akkoord gebruiker): elke run maakt een nieuw Apple Development-certificaat; bij het maximum faalt de build.
       # Daarom eerst alle ontwikkelcertificaten intrekken (distributie en App Store-versies blijven ongemoeid).
       - name: Oude ontwikkelcertificaten intrekken
