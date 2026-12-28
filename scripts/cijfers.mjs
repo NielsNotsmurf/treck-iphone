@@ -1,5 +1,5 @@
 // Downloadcijfers uit App Store Connect (Analytics Reports API). Uitvoer versleuteld: de logs van deze repo zijn openbaar.
-import { publicEncrypt, randomBytes, createCipheriv, constants } from 'node:crypto';
+import { createPublicKey, publicEncrypt, randomBytes, createCipheriv, constants } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 import { api, findApp, rel } from './asc.mjs';
 const PUB = `-----BEGIN PUBLIC KEY-----
@@ -13,6 +13,16 @@ GDzJMrpZmZuj4ShuHxzbhUXZVbUGEbYgPZsM1iv8lFQTwHUgzUcK5WOvTt/GrQbF
 OUGIO0G22Mkj55H1zCmScVmaYjMoTpeuPiAy6BBUn5ZWfZdimlxx3GDIpeRrh9zd
 iX0t9C1yegRtYPYnMqOhSa67VWFjrAnizQrKm78q46gfAgMBAAE=
 -----END PUBLIC KEY-----`;
+let recipient;
+try {
+  const b64 = process.env.REPORT_RECIPIENT_KEY || '';
+  if (b64 && (b64.length > 4096 || Buffer.from(b64, 'base64').toString('base64') !== b64)) throw new Error();
+  recipient = b64 ? createPublicKey({ key: Buffer.from(b64, 'base64'), format: 'der', type: 'spki' }) : createPublicKey(PUB);
+  if (recipient.asymmetricKeyType !== 'rsa' || ![2048, 3072, 4096].includes(recipient.asymmetricKeyDetails.modulusLength)) throw new Error();
+} catch {
+  console.error('Invalid report recipient: expected a base64 DER RSA public key (2048, 3072 or 4096 bits).');
+  process.exit(1);
+}
 const out = [];
 const say = (s) => out.push(s);
 try {
@@ -33,4 +43,4 @@ try {
   }
 } catch (e) { say(e.message); }
 const key = randomBytes(32), iv = randomBytes(12), c = createCipheriv('aes-256-gcm', key, iv), data = Buffer.concat([c.update(out.join('\n')), c.final()]);
-console.log('CIJFERS:' + [publicEncrypt({ key: PUB, padding: constants.RSA_PKCS1_OAEP_PADDING, oaepHash: 'sha256' }, key), iv, c.getAuthTag(), data].map((b) => b.toString('base64')).join('.'));
+console.log('CIJFERS:' + [publicEncrypt({ key: recipient, padding: constants.RSA_PKCS1_OAEP_PADDING, oaepHash: 'sha256' }, key), iv, c.getAuthTag(), data].map((b) => b.toString('base64')).join('.'));

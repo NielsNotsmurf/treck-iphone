@@ -4,6 +4,7 @@ on:
   workflow_dispatch: # alleen handmatig; GEEN pull_request-triggers (publieke repo)
     inputs:
       mode: { description: 'Wat', type: choice, options: [check, draft, test, assets, test-indienen, ipad, teksten, video, talen, cijfers], default: check }
+      recipient_key: { description: 'Optional: RSA public key (base64 DER SPKI)', type: string, required: false, default: '' }
 permissions:
   contents: read
 concurrency: { group: appstore, cancel-in-progress: false }
@@ -21,4 +22,5 @@ jobs:
           KEY_ID: '${{ secrets.ASC_KEY_ID }}'
           ISSUER: '${{ secrets.ASC_ISSUER_ID }}'
           MODE: '${{ inputs.mode }}'
+          REPORT_RECIPIENT_KEY: '${{ inputs.recipient_key }}'
         run: node scripts/$([ "$MODE" = cijfers ] && echo cijfers || echo appstore-page).mjs
