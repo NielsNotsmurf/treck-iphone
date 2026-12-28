@@ -3,7 +3,7 @@ name: App Store-pagina
 on:
   workflow_dispatch: # alleen handmatig; GEEN pull_request-triggers (publieke repo)
     inputs:
-      mode: { description: 'Wat', type: choice, options: [check, draft, test, assets, test-indienen, ipad, teksten, video, talen], default: check }
+      mode: { description: 'Wat', type: choice, options: [check, draft, test, assets, test-indienen, ipad, teksten, video, talen, cijfers], default: check }
 permissions:
   contents: read
 concurrency: { group: appstore, cancel-in-progress: false }
@@ -20,4 +20,4 @@ jobs:
           KEY_ID: '${{ secrets.ASC_KEY_ID }}'
           ISSUER: '${{ secrets.ASC_ISSUER_ID }}'
           MODE: '${{ inputs.mode }}'
-        run: node scripts/appstore-page.mjs
+        run: node scripts/$([ "$MODE" = cijfers ] && echo cijfers || echo appstore-page).mjs
