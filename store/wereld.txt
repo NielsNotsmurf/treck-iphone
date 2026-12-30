@@ -1,0 +1,820 @@
+@it
+TRECK: Contacalorie con IA
+Diario alimentare: voce e foto
+calorie,dieta,dimagrire,proteine,macro,diario alimentare,deficit,digiuno,kcal,codice a barre,peso
+Conta le calorie senza pubblicità: dillo, scrivilo o scatta una foto.
+
+Conta le calorie gratis e senza pubblicità. Parla, scrivi o fotografa ciò che mangi: l'IA stima porzioni, calorie, proteine, carboidrati e grassi. Puoi correggere tutto.
+
+Senza IA: cerca un prodotto o scansiona il codice a barre, sempre gratis.
+
+Obiettivo giornaliero per dimagrire, mantenere, prendere peso o massa; con {W} segue ciò che consumi davvero. Ricette, peso, riepilogo settimanale, acqua, digiuno e serie con gli amici.
+
+I tuoi dati restano tuoi: niente pubblicità né vendita di dati. Gli input vanno all'IA (Google Gemini a pagamento) solo con il tuo consenso e non servono ad addestrarla.
+
+Primi 30 giorni di Pro in regalo, senza dati di pagamento. Poi IA gratuita ogni giorno: 7 crediti per i primi 60 giorni, quindi 3 con un'IA più leggera. Plus: 15 al giorno. Pro: illimitata (uso corretto). Gli abbonamenti si rinnovano ogni mese tramite {S} e si possono disdire.
+
+I valori sono stime, non un consiglio medico.
+@pl
+TRECK: Licznik kalorii AI
+Dziennik posiłków: głos, foto
+kalorie,dieta,odchudzanie,białko,makro,dziennik jedzenia,deficyt,post,kcal,kod kreskowy,waga
+Licz kalorie bez reklam: powiedz, napisz albo zrób zdjęcie.
+
+Licz kalorie za darmo i bez reklam. Powiedz, napisz lub sfotografuj, co jesz: AI szacuje porcje, kalorie, białko, węglowodany i tłuszcz. Wszystko możesz poprawić.
+
+Bez AI: wyszukaj produkt lub zeskanuj kod kreskowy, zawsze za darmo.
+
+Dzienny cel na redukcję, utrzymanie, przyrost lub mięśnie; z {W} dopasowuje się do faktycznego spalania. Przepisy, waga, podsumowanie tygodnia, woda, post i serie ze znajomymi.
+
+Twoje dane są Twoje: bez reklam i sprzedaży danych. Wpisy trafiają do AI (płatne Google Gemini) tylko za Twoją zgodą i nie służą do jej trenowania.
+
+Pierwsze 30 dni Pro w prezencie, bez danych płatniczych. Potem AI nadal codziennie za darmo: 7 kredytów dziennie przez pierwsze 60 dni, później 3 z lżejszą AI. Plus: 15 dziennie. Pro: bez limitu (uczciwe użycie). Subskrypcje odnawiają się co miesiąc przez {S}; można je anulować.
+
+Wartości są szacunkowe i nie stanowią porady medycznej.
+@sv
+TRECK: Kaloriräknare med AI
+Matdagbok med röst och foto
+kalorier,räkna,gå ner i vikt,protein,makro,matdagbok,underskott,fasta,kcal,streckkod,diet
+Räkna kalorier utan reklam: säg det, skriv det eller ta ett foto.
+
+Räkna kalorier gratis och utan reklam. Säg, skriv eller fotografera vad du äter: AI uppskattar portioner, kalorier, protein, kolhydrater och fett. Du kan ändra allt.
+
+Utan AI: sök produkt eller skanna streckkoden, alltid gratis.
+
+Dagsmål för att gå ner, hålla vikten, gå upp eller bygga muskler; med {W} följer det din faktiska förbrukning. Recept, vikt, veckoöversikt, vatten, fasta och sviter med vänner.
+
+Dina data är dina: ingen reklam och ingen försäljning av data. Inmatningar går till AI (betalda Google Gemini) bara med ditt samtycke och används inte för träning.
+
+Första 30 dagarna med Pro bjuder vi på, utan betaluppgifter. Sedan gratis AI varje dag: 7 krediter per dag i 60 dagar, därefter 3 med en lättare AI. Plus: 15 per dag. Pro: obegränsat (rimlig användning). Abonnemang förnyas månadsvis via {S} och kan sägas upp.
+
+Alla värden är uppskattningar, inte medicinska råd.
+@da
+TRECK: Kalorietæller med AI
+Maddagbog med tale og foto
+kalorier,tælle,vægttab,protein,makro,maddagbog,underskud,faste,kcal,stregkode,slankekur
+Tæl kalorier uden reklamer: sig det, skriv det eller tag et foto.
+
+Tæl kalorier gratis og uden reklamer. Sig, skriv eller fotografér, hvad du spiser: AI anslår portioner, kalorier, protein, kulhydrat og fedt. Du kan rette alt.
+
+Uden AI: søg et produkt eller scan stregkoden, altid gratis.
+
+Dagsmål til at tabe sig, holde vægten, tage på eller bygge muskler; med {W} følger det dit reelle forbrug. Opskrifter, vægt, ugeoversigt, vand, faste og stimer med venner.
+
+Dine data er dine: ingen reklamer og intet salg af data. Indtastninger sendes kun til AI (betalt Google Gemini) med dit samtykke og bruges ikke til træning.
+
+De første 30 dage med Pro er gratis, uden betalingsoplysninger. Derefter gratis AI hver dag: 7 point dagligt i 60 dage, herefter 3 med en lettere AI. Plus: 15 om dagen. Pro: ubegrænset (rimelig brug). Abonnementer fornyes månedligt via {S} og kan opsiges.
+
+Alle værdier er skøn og ikke lægelig rådgivning.
+@nb
+TRECK: Kaloriteller med KI
+Matdagbok med tale og foto
+kalorier,telle,gå ned i vekt,protein,makro,matdagbok,underskudd,faste,kcal,strekkode,diett
+Tell kalorier uten reklame: si det, skriv det eller ta et bilde.
+
+Tell kalorier gratis og uten reklame. Si, skriv eller ta bilde av det du spiser: KI anslår porsjoner, kalorier, protein, karbohydrater og fett. Du kan rette alt.
+
+Uten KI: søk etter produkt eller skann strekkoden, alltid gratis.
+
+Dagsmål for å gå ned, holde vekten, gå opp eller bygge muskler; med {W} følger det faktisk forbruk. Oppskrifter, vekt, ukesoversikt, vann, faste og rekker med venner.
+
+Dataene er dine: ingen reklame og intet salg av data. Det du legger inn sendes til KI (betalt Google Gemini) kun med samtykke og brukes ikke til trening.
+
+De første 30 dagene med Pro er gratis, uten betalingsinformasjon. Deretter gratis KI hver dag: 7 poeng daglig i 60 dager, så 3 med en lettere KI. Plus: 15 per dag. Pro: ubegrenset (rimelig bruk). Abonnement fornyes månedlig via {S} og kan sies opp.
+
+Alle verdier er anslag, ikke medisinske råd.
+@fi
+TRECK: AI-kalorilaskuri
+Ruokapäiväkirja: puhe ja kuva
+kalorit,laihdutus,proteiini,makrot,ruokapäiväkirja,vaje,paasto,kcal,viivakoodi,paino,dieetti
+Laske kalorit ilman mainoksia: sano, kirjoita tai ota kuva.
+
+Laske kalorit ilmaiseksi ja ilman mainoksia. Sano, kirjoita tai kuvaa, mitä syöt: tekoäly arvioi annokset, kalorit, proteiinin, hiilihydraatit ja rasvan. Voit korjata kaiken.
+
+Ilman tekoälyä: hae tuote tai skannaa viivakoodi, aina ilmaiseksi.
+
+Päivätavoite laihtumiseen, painon pitämiseen, nousuun tai lihaksiin; {W} -yhteydellä se seuraa todellista kulutustasi. Reseptit, paino, viikkokatsaus, vesi, paasto ja putket ystävien kanssa.
+
+Tietosi ovat sinun: ei mainoksia eikä tietojen myyntiä. Syötteet lähetetään tekoälylle (maksullinen Google Gemini) vain suostumuksellasi, eikä niitä käytetä koulutukseen.
+
+Ensimmäiset 30 päivää Pro-tasoa lahjaksi ilman maksutietoja. Sen jälkeen ilmainen tekoäly joka päivä: 7 krediittiä päivässä 60 päivän ajan, sitten 3 kevyemmällä tekoälyllä. Plus: 15 päivässä. Pro: rajaton (kohtuukäyttö). Tilaukset uusiutuvat kuukausittain ({S}) ja ne voi peruuttaa.
+
+Arvot ovat arvioita, eivät lääketieteellisiä neuvoja.
+@tr
+TRECK: AI Kalori Sayacı
+Sesle ve fotoğrafla günlük
+kalori,diyet,kilo verme,protein,makro,yemek günlüğü,kalori açığı,oruç,kcal,barkod,kilo
+Reklamsız kalori say: söyle, yaz veya fotoğraf çek.
+
+Kalorileri ücretsiz ve reklamsız say. Yediğini söyle, yaz veya fotoğrafla: yapay zeka porsiyonu, kaloriyi, proteini, karbonhidratı ve yağı tahmin eder. Her şeyi düzeltebilirsin.
+
+Yapay zekasız: ürün ara veya barkod okut, her zaman ücretsiz.
+
+Kilo verme, koruma, alma veya kas yapma için günlük hedef; {W} ile gerçek harcamana göre ayarlanır. Tarifler, kilo takibi, haftalık özet, su, aralıklı oruç ve arkadaşlarla seriler.
+
+Verilerin senin: reklam yok, veri satışı yok. Girdiler yalnızca onayınla yapay zekaya (ücretli Google Gemini) gönderilir ve eğitimde kullanılmaz.
+
+İlk 30 gün Pro hediye, ödeme bilgisi gerekmez. Sonrasında her gün ücretsiz yapay zeka: ilk 60 gün günde 7 hak, ardından daha hafif modelle 3. Plus: günde 15. Pro: sınırsız (adil kullanım). Abonelikler {S} üzerinden aylık yenilenir ve iptal edilebilir.
+
+Değerler tahmindir, tıbbi tavsiye değildir.
+@ja
+TRECK: AIカロリー計算
+声と写真で食事記録
+カロリー,ダイエット,食事記録,タンパク質,PFC,糖質,減量,断食,バーコード,体重管理,kcal
+広告なしのカロリー管理。話す、入力する、写真を撮るだけ。
+
+無料・広告なしのカロリー記録。食べたものを話す、入力する、撮影するだけで、AIが量・カロリー・タンパク質・炭水化物・脂質を推定します。内容はいつでも修正できます。
+
+AIなしでも:商品検索とバーコード読み取りはずっと無料です。
+
+減量・維持・増量・筋肉づくりの1日の目標。{W}と連携すると実際の消費量に合わせて調整します。レシピ、体重グラフ、週間レビュー、水分、断食タイマー、友だちとの継続記録。
+
+データはあなたのもの。広告もデータ販売もありません。入力内容は同意がある場合のみAI(有料版Google Gemini)で解析し、学習には使いません。
+
+最初の30日間はProを無料で利用でき、支払い情報は不要です。その後もAIは毎日無料:最初の60日は1日7クレジット、以降は軽量AIで3クレジット。Plusは1日15、Proは無制限(公正利用の範囲)。サブスクリプションは{S}で毎月自動更新され、解約できます。
+
+数値は推定値であり、医療上の助言ではありません。
+@ko
+TRECK: AI 칼로리 계산기
+음성과 사진으로 식단 기록
+칼로리,다이어트,식단기록,단백질,탄단지,감량,간헐적단식,바코드,체중관리,영양,kcal
+광고 없이 칼로리 관리: 말하거나 입력하거나 사진을 찍으세요.
+
+광고 없는 무료 칼로리 기록. 먹은 것을 말하거나 입력하거나 사진을 찍으면 AI가 양, 칼로리, 단백질, 탄수화물, 지방을 추정합니다. 언제든 수정할 수 있습니다.
+
+AI 없이도: 제품 검색과 바코드 스캔은 항상 무료입니다.
+
+감량, 유지, 증량, 근육 증가를 위한 하루 목표. {W} 연동 시 실제 소모량에 맞춰 조정됩니다. 레시피, 체중 추이, 주간 리뷰, 물, 단식 타이머, 친구와 함께하는 연속 기록.
+
+데이터는 당신의 것입니다. 광고도 데이터 판매도 없습니다. 입력은 동의한 경우에만 AI(유료 Google Gemini)로 분석되며 학습에 사용되지 않습니다.
+
+처음 30일은 결제 정보 없이 Pro 무료. 이후에도 AI는 매일 무료: 처음 60일은 하루 7크레딧, 그 뒤에는 가벼운 AI로 3크레딧. Plus는 하루 15, Pro는 무제한(공정 사용). 구독은 {S}를 통해 매월 자동 갱신되며 해지할 수 있습니다.
+
+모든 수치는 추정치이며 의학적 조언이 아닙니다.
+@ca
+TRECK: Comptador calories IA
+Diari d'àpats: veu i foto
+calories,dieta,aprimar,proteïna,macros,diari,dèficit,dejuni,kcal,codi de barres,pes
+Compta calories sense anuncis: digues, escriu o fes una foto.
+
+Compta calories gratis i sense anuncis. Digues, escriu o fotografia què menges: la IA estima racions, calories i macros. Ho pots corregir tot.
+
+Sense IA: cerca productes o escaneja el codi de barres, sempre gratis.
+
+Objectiu diari per a cada meta; amb {W} segueix el que cremes. Receptes, pes, resum setmanal, aigua, dejuni i ratxes amb amics.
+
+Sense anuncis ni venda de dades. La IA (Google Gemini de pagament) només s'usa amb el teu consentiment i no s'entrena amb les teves dades.
+
+30 dies de Pro de regal, sense dades de pagament. Després, IA gratuïta cada dia: 7 crèdits els primers 60 dies, després 3 amb una IA més lleugera. Plus: 15 al dia. Pro: il·limitada (ús raonable). Les subscripcions es renoven cada mes via {S} i es poden cancel·lar.
+
+Valors estimats, no són consell mèdic.
+
+L'app encara no està en català; està disponible en anglès i altres idiomes.
+@cs
+TRECK: AI počítadlo kalorií
+Jídelníček hlasem i fotkou
+kalorie,dieta,hubnutí,bílkoviny,makra,jídelníček,deficit,půst,kcal,čárový kód,váha
+Počítejte kalorie bez reklam: řekněte, napište nebo vyfoťte.
+
+Počítejte kalorie zdarma a bez reklam. Řekněte, napište nebo vyfoťte, co jíte: AI odhadne porce, kalorie a makra. Vše můžete upravit.
+
+Bez AI: hledání produktů a čtečka čárových kódů, vždy zdarma.
+
+Denní cíl pro každý záměr; s {W} se řídí skutečným výdejem. Recepty, váha, týdenní přehled, voda, půst a série s přáteli.
+
+Žádné reklamy ani prodej dat. AI (placené Google Gemini) jen s vaším souhlasem, data neslouží k trénování.
+
+30 dní Pro zdarma, bez platebních údajů. Poté bezplatná AI každý den: 7 kreditů denně prvních 60 dní, pak 3 s lehčí AI. Plus: 15 denně. Pro: neomezeně (férové užití). Předplatné se obnovuje měsíčně přes {S} a lze ho zrušit.
+
+Hodnoty jsou odhady, ne lékařské doporučení.
+
+Samotná aplikace zatím není v češtině; je dostupná v angličtině a dalších jazycích.
+@el
+TRECK: Θερμίδες με AI
+Ημερολόγιο με φωνή και φωτό
+θερμίδες,δίαιτα,αδυνάτισμα,πρωτεΐνη,διατροφή,ημερολόγιο,νηστεία,kcal,barcode,βάρος
+Μετρήστε θερμίδες χωρίς διαφημίσεις: πείτε, γράψτε ή φωτογραφίστε.
+
+Δωρεάν μέτρηση θερμίδων χωρίς διαφημίσεις. Πείτε, γράψτε ή φωτογραφίστε τι τρώτε: η AI εκτιμά μερίδες, θερμίδες και μακροθρεπτικά. Όλα διορθώνονται.
+
+Χωρίς AI: αναζήτηση προϊόντων και σάρωση barcode, πάντα δωρεάν.
+
+Ημερήσιος στόχος για κάθε σκοπό· με {W} ακολουθεί την πραγματική σας κατανάλωση. Συνταγές, βάρος, εβδομαδιαία ανασκόπηση, νερό, νηστεία και σερί με φίλους.
+
+Χωρίς διαφημίσεις ή πώληση δεδομένων. Η AI (επί πληρωμή Google Gemini) χρησιμοποιείται μόνο με τη συγκατάθεσή σας και δεν εκπαιδεύεται με τα δεδομένα σας.
+
+30 ημέρες Pro δώρο, χωρίς στοιχεία πληρωμής. Μετά, δωρεάν AI κάθε μέρα: 7 μονάδες τις πρώτες 60 ημέρες, έπειτα 3 με ελαφρύτερη AI. Plus: 15 την ημέρα. Pro: απεριόριστα (θεμιτή χρήση). Οι συνδρομές ανανεώνονται μηνιαία μέσω {S} και ακυρώνονται.
+
+Οι τιμές είναι εκτιμήσεις, όχι ιατρική συμβουλή.
+
+Η εφαρμογή δεν είναι ακόμη στα ελληνικά· διατίθεται στα αγγλικά και σε άλλες γλώσσες.
+@he
+TRECK: מונה קלוריות AI
+יומן אוכל בקול ובתמונה
+קלוריות,דיאטה,ירידה במשקל,חלבון,תזונה,יומן אוכל,צום,ברקוד,משקל,kcal
+ספרו קלוריות בלי פרסומות: אמרו, הקלידו או צלמו.
+
+ספירת קלוריות חינם וללא פרסומות. אמרו, הקלידו או צלמו מה אכלתם: ה-AI מעריך מנות, קלוריות, חלבון, פחמימות ושומן. אפשר לתקן הכול.
+
+בלי AI: חיפוש מוצרים וסריקת ברקוד, תמיד בחינם.
+
+יעד יומי לכל מטרה; עם {W} הוא מתאים את עצמו לשריפה בפועל. מתכונים, משקל, סיכום שבועי, מים, צום ורצפים עם חברים.
+
+בלי פרסומות ובלי מכירת נתונים. ה-AI (‏Google Gemini בתשלום) פועל רק בהסכמתכם ואינו מתאמן על הנתונים.
+
+30 יום Pro במתנה, בלי פרטי תשלום. אחר כך AI חינמי בכל יום: 7 קרדיטים ביום ב-60 הימים הראשונים, ואז 3 עם AI קל יותר. Plus: ‏15 ביום. Pro: ללא הגבלה (שימוש הוגן). המינויים מתחדשים מדי חודש דרך {S} וניתן לבטלם.
+
+הערכים הם הערכה ואינם ייעוץ רפואי.
+
+האפליקציה עצמה עדיין אינה בעברית; היא זמינה באנגלית ובשפות נוספות.
+@hr
+TRECK: AI brojač kalorija
+Dnevnik hrane glasom i slikom
+kalorije,dijeta,mršavljenje,proteini,makronutrijenti,dnevnik,post,kcal,barkod,težina
+Brojite kalorije bez oglasa: recite, napišite ili slikajte.
+
+Brojite kalorije besplatno i bez oglasa. Recite, napišite ili slikajte što jedete: AI procjenjuje porcije, kalorije i makronutrijente. Sve možete ispraviti.
+
+Bez AI-a: pretraga proizvoda i skeniranje barkoda, uvijek besplatno.
+
+Dnevni cilj za svaku namjeru; uz {W} prati stvarnu potrošnju. Recepti, težina, tjedni pregled, voda, post i nizovi s prijateljima.
+
+Bez oglasa i prodaje podataka. AI (plaćeni Google Gemini) samo uz vaš pristanak; podaci ne služe za učenje.
+
+30 dana Pro na dar, bez podataka za plaćanje. Zatim besplatan AI svaki dan: 7 kredita prvih 60 dana, potom 3 s lakšim AI-om. Plus: 15 dnevno. Pro: neograničeno (poštena upotreba). Pretplate se obnavljaju mjesečno putem {S} i mogu se otkazati.
+
+Vrijednosti su procjene, a ne medicinski savjet.
+
+Sama aplikacija još nije na hrvatskom; dostupna je na engleskom i drugim jezicima.
+@hu
+TRECK: AI kalóriaszámláló
+Ételnapló hanggal és fotóval
+kalória,diéta,fogyás,fehérje,makró,étkezési napló,böjt,kcal,vonalkód,testsúly
+Kalóriaszámolás reklám nélkül: mondd, írd vagy fotózd le.
+
+Ingyenes, reklámmentes kalóriaszámolás. Mondd, írd vagy fotózd le, mit eszel: az AI megbecsüli az adagot, a kalóriát és a makrókat. Mindent javíthatsz.
+
+AI nélkül: termékkeresés és vonalkód-olvasás, mindig ingyen.
+
+Napi cél minden törekvéshez; {W} kapcsolattal a valós fogyasztást követi. Receptek, testsúly, heti összegzés, víz, böjt és sorozatok barátokkal.
+
+Nincs reklám és adateladás. Az AI (fizetős Google Gemini) csak a hozzájárulásoddal fut, az adataidon nem tanul.
+
+30 nap Pro ajándékba, fizetési adatok nélkül. Utána naponta ingyenes AI: az első 60 napban napi 7 kredit, majd 3 egy könnyebb AI-val. Plus: napi 15. Pro: korlátlan (méltányos használat). Az előfizetés havonta megújul ({S}) és lemondható.
+
+Az értékek becslések, nem orvosi tanácsok.
+
+Maga az alkalmazás még nem magyar nyelvű; angolul és más nyelveken érhető el.
+@ms
+TRECK: Kira Kalori AI
+Diari makanan: suara & foto
+kalori,diet,kurus,protein,makro,diari makanan,puasa,kcal,kod bar,berat badan
+Kira kalori tanpa iklan: sebut, taip atau ambil foto.
+
+Kira kalori percuma tanpa iklan. Sebut, taip atau ambil foto makanan anda: AI menganggar hidangan, kalori dan makro. Semuanya boleh dibetulkan.
+
+Tanpa AI: cari produk atau imbas kod bar, sentiasa percuma.
+
+Sasaran harian untuk setiap matlamat; dengan {W} ia mengikut pembakaran sebenar. Resipi, berat badan, ulasan mingguan, air, puasa dan rentetan bersama rakan.
+
+Tiada iklan atau penjualan data. AI (Google Gemini berbayar) hanya dengan persetujuan anda dan tidak dilatih dengan data anda.
+
+30 hari Pro percuma tanpa maklumat pembayaran. Selepas itu AI percuma setiap hari: 7 kredit sehari untuk 60 hari pertama, kemudian 3 dengan AI lebih ringan. Plus: 15 sehari. Pro: tanpa had (penggunaan wajar). Langganan diperbaharui bulanan melalui {S} dan boleh dibatalkan.
+
+Nilai adalah anggaran, bukan nasihat perubatan.
+
+Aplikasi ini belum tersedia dalam bahasa Melayu; ia tersedia dalam bahasa Inggeris dan bahasa lain.
+@ro
+TRECK: Contor calorii AI
+Jurnal alimentar voce și foto
+calorii,dieta,slabit,proteine,macro,jurnal alimentar,deficit,post,kcal,cod de bare,greutate
+Numără caloriile fără reclame: spune, scrie sau fotografiază.
+
+Numără caloriile gratuit și fără reclame. Spune, scrie sau fotografiază ce mănânci: AI estimează porțiile, caloriile și macronutrienții. Poți corecta orice.
+
+Fără AI: caută produse sau scanează codul de bare, mereu gratuit.
+
+Obiectiv zilnic pentru orice scop; cu {W} urmează consumul real. Rețete, greutate, rezumat săptămânal, apă, post și serii cu prietenii.
+
+Fără reclame sau vânzare de date. AI (Google Gemini plătit) doar cu acordul tău; datele nu antrenează modele.
+
+30 de zile de Pro cadou, fără date de plată. Apoi AI gratuit zilnic: 7 credite în primele 60 de zile, apoi 3 cu un AI mai ușor. Plus: 15 pe zi. Pro: nelimitat (utilizare rezonabilă). Abonamentele se reînnoiesc lunar prin {S} și pot fi anulate.
+
+Valorile sunt estimări, nu sfat medical.
+
+Aplicația nu este încă în română; este disponibilă în engleză și alte limbi.
+@sk
+TRECK: AI počítadlo kalórií
+Jedálniček hlasom aj fotkou
+kalórie,diéta,chudnutie,bielkoviny,makrá,jedálniček,deficit,pôst,kcal,čiarový kód,váha
+Počítajte kalórie bez reklám: povedzte, napíšte alebo odfoťte.
+
+Počítajte kalórie zadarmo a bez reklám. Povedzte, napíšte alebo odfoťte, čo jete: AI odhadne porcie, kalórie a makrá. Všetko môžete upraviť.
+
+Bez AI: vyhľadávanie produktov a čítačka čiarových kódov, vždy zadarmo.
+
+Denný cieľ pre každý zámer; s {W} sa riadi skutočným výdajom. Recepty, váha, týždenný prehľad, voda, pôst a série s priateľmi.
+
+Žiadne reklamy ani predaj údajov. AI (platené Google Gemini) len s vaším súhlasom, údaje neslúžia na trénovanie.
+
+30 dní Pro zadarmo, bez platobných údajov. Potom bezplatná AI každý deň: 7 kreditov denne prvých 60 dní, potom 3 s ľahšou AI. Plus: 15 denne. Pro: neobmedzene (férové používanie). Predplatné sa obnovuje mesačne cez {S} a možno ho zrušiť.
+
+Hodnoty sú odhady, nie lekárske odporúčanie.
+
+Samotná aplikácia zatiaľ nie je v slovenčine; je dostupná v angličtine a ďalších jazykoch.
+@th
+TRECK: นับแคลอรี่ด้วย AI
+จดมื้ออาหารด้วยเสียงและรูป
+แคลอรี่,ลดน้ำหนัก,ไดเอท,โปรตีน,บันทึกอาหาร,โภชนาการ,IF,บาร์โค้ด,น้ำหนัก,kcal
+นับแคลอรี่ไม่มีโฆษณา: พูด พิมพ์ หรือถ่ายรูป
+
+นับแคลอรี่ฟรีไม่มีโฆษณา พูด พิมพ์ หรือถ่ายรูปสิ่งที่กิน AI จะประมาณปริมาณ แคลอรี่ โปรตีน คาร์บ และไขมัน แก้ไขได้ทุกอย่าง
+
+ไม่ใช้ AI ก็ได้: ค้นหาสินค้าหรือสแกนบาร์โค้ด ฟรีเสมอ
+
+เป้าหมายรายวันสำหรับทุกความตั้งใจ เชื่อมต่อ {W} เพื่อปรับตามการเผาผลาญจริง สูตรอาหาร น้ำหนัก สรุปรายสัปดาห์ น้ำดื่ม ตัวจับเวลาอดอาหาร และสถิติต่อเนื่องกับเพื่อน
+
+ไม่มีโฆษณาและไม่ขายข้อมูล ส่งข้อมูลให้ AI (Google Gemini แบบชำระเงิน) เมื่อคุณยินยอมเท่านั้น และไม่นำไปฝึกโมเดล
+
+รับ Pro ฟรี 30 วันโดยไม่ต้องใส่ข้อมูลชำระเงิน จากนั้น AI ฟรีทุกวัน: วันละ 7 เครดิตใน 60 วันแรก แล้ววันละ 3 ด้วย AI ที่เบากว่า Plus วันละ 15 Pro ไม่จำกัด (ใช้อย่างเหมาะสม) การสมัครสมาชิกต่ออายุรายเดือนผ่าน {S} และยกเลิกได้
+
+ค่าทั้งหมดเป็นการประมาณ ไม่ใช่คำแนะนำทางการแพทย์
+
+ตัวแอปยังไม่มีภาษาไทย ใช้งานได้ในภาษาอังกฤษและภาษาอื่น
+@uk
+TRECK: ШІ-лічильник калорій
+Щоденник їжі: голос і фото
+калорії,дієта,схуднення,білки,бжу,щоденник харчування,дефіцит,голодування,штрихкод,вага
+Рахуйте калорії без реклами: скажіть, напишіть або сфотографуйте.
+
+Безкоштовний підрахунок калорій без реклами. Скажіть, напишіть або сфотографуйте, що їсте: ШІ оцінить порції, калорії та БЖВ. Усе можна виправити.
+
+Без ШІ: пошук продуктів і сканер штрихкодів, завжди безкоштовно.
+
+Денна ціль під будь-яку мету; з {W} вона враховує реальні витрати. Рецепти, вага, тижневий огляд, вода, голодування та серії з друзями.
+
+Жодної реклами чи продажу даних. ШІ (платний Google Gemini) лише за вашою згодою, дані не йдуть на навчання.
+
+30 днів Pro в подарунок без платіжних даних. Далі безкоштовний ШІ щодня: 7 кредитів перші 60 днів, потім 3 з легшим ШІ. Plus: 15 на день. Pro: без обмежень (чесне використання). Підписки поновлюються щомісяця через {S}, їх можна скасувати.
+
+Значення приблизні й не є медичною порадою.
+
+Сам застосунок поки не має української мови; він доступний англійською та іншими мовами.
+@vi
+TRECK: Đếm calo bằng AI
+Nhật ký ăn: giọng nói và ảnh
+calo,giảm cân,ăn kiêng,protein,dinh dưỡng,nhật ký ăn uống,nhịn ăn,mã vạch,cân nặng,kcal
+Đếm calo không quảng cáo: nói, gõ hoặc chụp ảnh.
+
+Đếm calo miễn phí, không quảng cáo. Nói, gõ hoặc chụp món bạn ăn: AI ước tính khẩu phần, calo, đạm, tinh bột và chất béo. Bạn sửa được mọi thứ.
+
+Không cần AI: tìm sản phẩm hoặc quét mã vạch, luôn miễn phí.
+
+Mục tiêu hằng ngày cho mọi mục đích; với {W} sẽ theo mức tiêu hao thực tế. Công thức, cân nặng, tổng kết tuần, uống nước, nhịn ăn và chuỗi ngày cùng bạn bè.
+
+Không quảng cáo, không bán dữ liệu. AI (Google Gemini trả phí) chỉ chạy khi bạn đồng ý và không huấn luyện từ dữ liệu của bạn.
+
+Tặng 30 ngày Pro, không cần thông tin thanh toán. Sau đó AI miễn phí mỗi ngày: 7 lượt trong 60 ngày đầu, rồi 3 lượt với AI nhẹ hơn. Plus: 15 mỗi ngày. Pro: không giới hạn (sử dụng hợp lý). Gói đăng ký gia hạn hằng tháng qua {S} và có thể hủy.
+
+Số liệu chỉ là ước tính, không phải tư vấn y tế.
+
+Ứng dụng chưa có tiếng Việt; hiện có tiếng Anh và các ngôn ngữ khác.
+@zh-Hant
+TRECK：AI 卡路里計算器
+用說的或拍照記錄飲食
+卡路里,熱量,減肥,記錄,蛋白質,營養,飲食日記,熱量缺口,斷食,條碼,kcal
+無廣告計算熱量：說一說、打字或拍張照。
+
+免費、無廣告的熱量記錄。說出、輸入或拍下你吃的東西，AI 會估算份量、熱量、蛋白質、碳水與脂肪，全部都可修改。
+
+不用 AI 也行：搜尋商品或掃描條碼，永遠免費。
+
+適合各種目標的每日熱量；連接 {W} 後依實際消耗調整。食譜、體重、每週回顧、喝水、斷食計時，以及和朋友一起累積連續天數。
+
+無廣告，也不販售資料。僅在你同意時才使用 AI（付費版 Google Gemini），且不用於訓練。
+
+贈送 30 天 Pro，無需付款資料。之後每天仍有免費 AI：前 60 天每天 7 點，之後每天 3 點（較輕量的 AI）。Plus 每天 15 點，Pro 不限（合理使用）。訂閱透過 {S} 每月自動續訂，可隨時取消。
+
+數值僅為估計，並非醫療建議。
+
+App 尚未提供繁體中文介面；提供簡體中文、英文及其他語言。
+@bn
+TRECK: AI ক্যালোরি কাউন্টার
+কণ্ঠ ও ছবিতে খাবার ডায়েরি
+ক্যালোরি,ডায়েট,ওজন কমানো,প্রোটিন,পুষ্টি,খাবার ডায়েরি,উপবাস,বারকোড,calorie,kcal
+বিজ্ঞাপন ছাড়া ক্যালোরি গুনুন: বলুন, লিখুন বা ছবি তুলুন।
+
+বিনামূল্যে, বিজ্ঞাপন ছাড়া ক্যালোরি গণনা। কী খেলেন বলুন, লিখুন বা ছবি তুলুন: AI পরিমাণ, ক্যালোরি ও ম্যাক্রো অনুমান করে। সব সংশোধন করা যায়।
+
+AI ছাড়াও পণ্য খোঁজা ও বারকোড স্ক্যান সবসময় বিনামূল্যে। {W} যুক্ত করলে দৈনিক লক্ষ্য আপনার খরচ অনুযায়ী বদলায়।
+
+কোনো বিজ্ঞাপন বা ডেটা বিক্রি নেই। প্রথম ৩০ দিন Pro উপহার, পেমেন্ট তথ্য ছাড়াই। এরপরও প্রতিদিন বিনামূল্যে AI (সীমিত); Plus ও Pro সাবস্ক্রিপশন {S}-এর মাধ্যমে, যেকোনো সময় বাতিল করা যায়।
+
+মানগুলো অনুমান, চিকিৎসা পরামর্শ নয়।
+
+অ্যাপটি এখনও বাংলায় নেই; ইংরেজি ও অন্যান্য ভাষায় আছে।
+@gu
+TRECK: AI કેલરી કાઉન્ટર
+અવાજ અને ફોટાથી ફૂડ ડાયરી
+કેલરી,ડાયેટ,વજન ઘટાડો,પ્રોટીન,પોષણ,ફૂડ ડાયરી,ઉપવાસ,બારકોડ,calorie,kcal
+જાહેરાત વિના કેલરી ગણો: બોલો, લખો અથવા ફોટો લો.
+
+મફત અને જાહેરાત વિના કેલરી ગણતરી. શું ખાધું તે બોલો, લખો કે ફોટો લો: AI પ્રમાણ, કેલરી અને મેક્રોનો અંદાજ આપે છે. બધું સુધારી શકાય છે.
+
+AI વિના પ્રોડક્ટ શોધ અને બારકોડ સ્કેન હંમેશા મફત. {W} જોડવાથી દૈનિક લક્ષ્ય તમારા ખર્ચ મુજબ બદલાય છે.
+
+કોઈ જાહેરાત કે ડેટા વેચાણ નથી. પહેલા 30 દિવસ Pro ભેટ, ચુકવણી વિગતો વિના. પછી પણ દરરોજ મફત AI (મર્યાદિત); Plus અને Pro સબ્સ્ક્રિપ્શન {S} દ્વારા, ગમે ત્યારે રદ કરી શકાય.
+
+આંકડા અંદાજ છે, તબીબી સલાહ નથી.
+
+એપ હજી ગુજરાતીમાં નથી; અંગ્રેજી અને અન્ય ભાષાઓમાં છે.
+@kn
+TRECK: AI ಕ್ಯಾಲೊರಿ ಕೌಂಟರ್
+ಧ್ವನಿ, ಫೋಟೋ ಆಹಾರ ಡೈರಿ
+ಕ್ಯಾಲೊರಿ,ಡಯಟ್,ತೂಕ ಇಳಿಕೆ,ಪ್ರೋಟೀನ್,ಪೋಷಣೆ,ಆಹಾರ ಡೈರಿ,ಉಪವಾಸ,ಬಾರ್‌ಕೋಡ್,calorie,kcal
+ಜಾಹೀರಾತಿಲ್ಲದೆ ಕ್ಯಾಲೊರಿ ಎಣಿಸಿ: ಹೇಳಿ, ಬರೆಯಿರಿ ಅಥವಾ ಫೋಟೋ ತೆಗೆಯಿರಿ.
+
+ಉಚಿತ, ಜಾಹೀರಾತು ರಹಿತ ಕ್ಯಾಲೊರಿ ಎಣಿಕೆ. ತಿಂದದ್ದನ್ನು ಹೇಳಿ, ಬರೆಯಿರಿ ಅಥವಾ ಫೋಟೋ ತೆಗೆಯಿರಿ: AI ಪ್ರಮಾಣ, ಕ್ಯಾಲೊರಿ ಮತ್ತು ಮ್ಯಾಕ್ರೋಗಳನ್ನು ಅಂದಾಜಿಸುತ್ತದೆ. ಎಲ್ಲವನ್ನೂ ತಿದ್ದಬಹುದು.
+
+AI ಇಲ್ಲದೆಯೂ ಉತ್ಪನ್ನ ಹುಡುಕಾಟ ಮತ್ತು ಬಾರ್‌ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಯಾವಾಗಲೂ ಉಚಿತ. {W} ಜೋಡಿಸಿದರೆ ದೈನಂದಿನ ಗುರಿ ನಿಮ್ಮ ಖರ್ಚಿಗೆ ಹೊಂದುತ್ತದೆ.
+
+ಜಾಹೀರಾತು ಅಥವಾ ಡೇಟಾ ಮಾರಾಟ ಇಲ್ಲ. ಮೊದಲ 30 ದಿನ Pro ಉಡುಗೊರೆ, ಪಾವತಿ ವಿವರ ಬೇಡ. ನಂತರವೂ ಪ್ರತಿದಿನ ಉಚಿತ AI (ಸೀಮಿತ); Plus ಮತ್ತು Pro ಚಂದಾದಾರಿಕೆ {S} ಮೂಲಕ, ಯಾವಾಗ ಬೇಕಾದರೂ ರದ್ದು ಮಾಡಬಹುದು.
+
+ಮೌಲ್ಯಗಳು ಅಂದಾಜು, ವೈದ್ಯಕೀಯ ಸಲಹೆಯಲ್ಲ.
+
+ಆ್ಯಪ್ ಇನ್ನೂ ಕನ್ನಡದಲ್ಲಿಲ್ಲ; ಇಂಗ್ಲಿಷ್ ಮತ್ತು ಇತರ ಭಾಷೆಗಳಲ್ಲಿದೆ.
+@ml
+TRECK: AI കലോറി കൗണ്ടർ
+ശബ്ദം, ഫോട്ടോ ഫുഡ് ഡയറി
+കലോറി,ഡയറ്റ്,ഭാരം കുറയ്ക്കൽ,പ്രോട്ടീൻ,പോഷണം,ഫുഡ് ഡയറി,ഉപവാസം,ബാർകോഡ്,calorie,kcal
+പരസ്യമില്ലാതെ കലോറി എണ്ണൂ: പറയൂ, എഴുതൂ, ഫോട്ടോ എടുക്കൂ.
+
+സൗജന്യ, പരസ്യരഹിത കലോറി കണക്ക്. കഴിച്ചത് പറയുകയോ എഴുതുകയോ ഫോട്ടോ എടുക്കുകയോ ചെയ്യൂ: AI അളവും കലോറിയും മാക്രോകളും കണക്കാക്കുന്നു. എല്ലാം തിരുത്താം.
+
+AI ഇല്ലാതെയും ഉൽപ്പന്ന തിരയലും ബാർകോഡ് സ്കാനും എപ്പോഴും സൗജന്യം. {W} ബന്ധിപ്പിച്ചാൽ ദിവസ ലക്ഷ്യം നിങ്ങളുടെ ചെലവിനനുസരിച്ച് മാറും.
+
+പരസ്യങ്ങളോ ഡാറ്റ വിൽപ്പനയോ ഇല്ല. ആദ്യ 30 ദിവസം Pro സമ്മാനം, പേയ്‌മെന്റ് വിവരം വേണ്ട. പിന്നീടും ദിവസവും സൗജന്യ AI (പരിമിതം); Plus, Pro സബ്‌സ്ക്രിപ്ഷൻ {S} വഴി, എപ്പോൾ വേണമെങ്കിലും റദ്ദാക്കാം.
+
+കണക്കുകൾ ഏകദേശമാണ്, വൈദ്യോപദേശമല്ല.
+
+ആപ്പ് ഇതുവരെ മലയാളത്തിലില്ല; ഇംഗ്ലീഷിലും മറ്റു ഭാഷകളിലും ലഭ്യമാണ്.
+@mr
+TRECK: AI कॅलरी काउंटर
+आवाज व फोटोने आहार डायरी
+कॅलरी,डाएट,वजन कमी,प्रोटीन,पोषण,आहार डायरी,उपवास,बारकोड,calorie,kcal
+जाहिरातींशिवाय कॅलरी मोजा: बोला, लिहा किंवा फोटो काढा.
+
+मोफत, जाहिरातमुक्त कॅलरी मोजणी. काय खाल्ले ते बोला, लिहा किंवा फोटो काढा: AI प्रमाण, कॅलरी आणि मॅक्रोचा अंदाज देते. सर्व काही दुरुस्त करता येते.
+
+AI शिवायही उत्पादन शोध आणि बारकोड स्कॅन नेहमी मोफत. {W} जोडल्यास दैनिक लक्ष्य तुमच्या खर्चानुसार बदलते.
+
+जाहिरात किंवा डेटा विक्री नाही. पहिले 30 दिवस Pro भेट, पेमेंट तपशील न देता. नंतरही रोज मोफत AI (मर्यादित); Plus आणि Pro सदस्यता {S} द्वारे, कधीही रद्द करता येते.
+
+आकडे अंदाजे आहेत, वैद्यकीय सल्ला नाही.
+
+अ‍ॅप अजून मराठीत नाही; इंग्रजी व इतर भाषांमध्ये उपलब्ध आहे.
+@or
+TRECK: AI କ୍ୟାଲୋରୀ କାଉଣ୍ଟର
+ସ୍ୱର ଓ ଫଟୋ ଖାଦ୍ୟ ଡାଏରୀ
+କ୍ୟାଲୋରୀ,ଡାଏଟ,ଓଜନ,ପ୍ରୋଟିନ,ପୋଷଣ,ଖାଦ୍ୟ,ଉପବାସ,ବାରକୋଡ,calorie,kcal
+ବିଜ୍ଞାପନ ବିନା କ୍ୟାଲୋରୀ ଗଣନ୍ତୁ: କୁହନ୍ତୁ, ଲେଖନ୍ତୁ କିମ୍ବା ଫଟୋ ନିଅନ୍ତୁ।
+
+ମାଗଣା, ବିଜ୍ଞାପନମୁକ୍ତ କ୍ୟାଲୋରୀ ଗଣନା। କଣ ଖାଇଲେ କୁହନ୍ତୁ, ଲେଖନ୍ତୁ କିମ୍ବା ଫଟୋ ନିଅନ୍ତୁ: AI ପରିମାଣ, କ୍ୟାଲୋରୀ ଓ ମ୍ୟାକ୍ରୋ ଆକଳନ କରେ। ସବୁ ସଂଶୋଧନ କରିହେବ।
+
+AI ବିନା ମଧ୍ୟ ଉତ୍ପାଦ ସନ୍ଧାନ ଓ ବାରକୋଡ ସ୍କାନ ସର୍ବଦା ମାଗଣା। {W} ଯୋଡିଲେ ଦୈନିକ ଲକ୍ଷ୍ୟ ଆପଣଙ୍କ ଖର୍ଚ୍ଚ ଅନୁସାରେ ବଦଳେ।
+
+କୌଣସି ବିଜ୍ଞାପନ କିମ୍ବା ଡାଟା ବିକ୍ରି ନାହିଁ। ପ୍ରଥମ 30 ଦିନ Pro ଉପହାର। ପରେ ମଧ୍ୟ ପ୍ରତିଦିନ ମାଗଣା AI (ସୀମିତ); Plus ଓ Pro ସଦସ୍ୟତା {S} ମାଧ୍ୟମରେ, ଯେକୌଣସି ସମୟରେ ବାତିଲ କରିହେବ।
+
+ମୂଲ୍ୟ ଆନୁମାନିକ, ଚିକିତ୍ସା ପରାମର୍ଶ ନୁହେଁ।
+
+ଆପ୍ ଏପର୍ଯ୍ୟନ୍ତ ଓଡ଼ିଆରେ ନାହିଁ; ଇଂରାଜୀ ଓ ଅନ୍ୟ ଭାଷାରେ ଅଛି।
+@pa
+TRECK: AI ਕੈਲੋਰੀ ਕਾਊਂਟਰ
+ਆਵਾਜ਼ ਤੇ ਫੋਟੋ ਨਾਲ ਫੂਡ ਡਾਇਰੀ
+ਕੈਲੋਰੀ,ਡਾਇਟ,ਭਾਰ ਘਟਾਉਣਾ,ਪ੍ਰੋਟੀਨ,ਪੋਸ਼ਣ,ਫੂਡ ਡਾਇਰੀ,ਵਰਤ,ਬਾਰਕੋਡ,calorie,kcal
+ਬਿਨਾਂ ਇਸ਼ਤਿਹਾਰ ਕੈਲੋਰੀ ਗਿਣੋ: ਬੋਲੋ, ਲਿਖੋ ਜਾਂ ਫੋਟੋ ਖਿੱਚੋ।
+
+ਮੁਫ਼ਤ, ਇਸ਼ਤਿਹਾਰ-ਰਹਿਤ ਕੈਲੋਰੀ ਗਿਣਤੀ। ਕੀ ਖਾਧਾ ਬੋਲੋ, ਲਿਖੋ ਜਾਂ ਫੋਟੋ ਖਿੱਚੋ: AI ਮਾਤਰਾ, ਕੈਲੋਰੀ ਤੇ ਮੈਕਰੋ ਦਾ ਅੰਦਾਜ਼ਾ ਲਾਉਂਦੀ ਹੈ। ਸਭ ਕੁਝ ਠੀਕ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।
+
+AI ਤੋਂ ਬਿਨਾਂ ਵੀ ਉਤਪਾਦ ਖੋਜ ਤੇ ਬਾਰਕੋਡ ਸਕੈਨ ਹਮੇਸ਼ਾ ਮੁਫ਼ਤ। {W} ਜੋੜਨ ਨਾਲ ਰੋਜ਼ਾਨਾ ਟੀਚਾ ਤੁਹਾਡੀ ਖਪਤ ਅਨੁਸਾਰ ਬਦਲਦਾ ਹੈ।
+
+ਕੋਈ ਇਸ਼ਤਿਹਾਰ ਜਾਂ ਡਾਟਾ ਵਿਕਰੀ ਨਹੀਂ। ਪਹਿਲੇ 30 ਦਿਨ Pro ਤੋਹਫ਼ਾ। ਬਾਅਦ ਵਿੱਚ ਵੀ ਹਰ ਰੋਜ਼ ਮੁਫ਼ਤ AI (ਸੀਮਤ); Plus ਤੇ Pro ਸਬਸਕ੍ਰਿਪਸ਼ਨ {S} ਰਾਹੀਂ, ਕਦੇ ਵੀ ਰੱਦ ਕਰੋ।
+
+ਅੰਕੜੇ ਅੰਦਾਜ਼ੇ ਹਨ, ਡਾਕਟਰੀ ਸਲਾਹ ਨਹੀਂ।
+
+ਐਪ ਅਜੇ ਪੰਜਾਬੀ ਵਿੱਚ ਨਹੀਂ; ਅੰਗਰੇਜ਼ੀ ਤੇ ਹੋਰ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਹੈ।
+@sl
+TRECK: AI števec kalorij
+Dnevnik hrane z glasom in foto
+kalorije,dieta,hujšanje,beljakovine,makro,dnevnik,post,kcal,črtna koda,teža
+Štejte kalorije brez oglasov: povejte, vpišite ali fotografirajte.
+
+Brezplačno štetje kalorij brez oglasov. Povejte, vpišite ali fotografirajte, kaj jeste: AI oceni porcije, kalorije in makrohranila. Vse lahko popravite.
+
+Tudi brez AI: iskanje izdelkov in skeniranje črtne kode, vedno brezplačno. Z {W} se dnevni cilj prilagaja dejanski porabi.
+
+Brez oglasov in prodaje podatkov. Prvih 30 dni Pro v dar, brez plačilnih podatkov. Nato še vedno vsak dan brezplačen AI (omejeno); naročnini Plus in Pro prek {S}, lahko ju prekličete.
+
+Vrednosti so ocene, ne zdravniški nasvet.
+
+Aplikacija še ni v slovenščini; na voljo je v angleščini in drugih jezikih.
+@ta
+TRECK: AI கலோரி கவுண்டர்
+குரல், படம் உணவு டைரி
+கலோரி,டயட்,எடை குறைப்பு,புரதம்,ஊட்டச்சத்து,உணவு டைரி,விரதம்,பார்கோடு,calorie,kcal
+விளம்பரமின்றி கலோரி: சொல்லுங்கள், தட்டச்சு அல்லது படம்.
+
+இலவச, விளம்பரமில்லா கலோரி கணக்கு. சாப்பிட்டதைச் சொல்லுங்கள், தட்டச்சு செய்யுங்கள் அல்லது படம் எடுங்கள்: AI அளவு, கலோரி, மேக்ரோக்களை மதிப்பிடும். எல்லாவற்றையும் திருத்தலாம்.
+
+AI இல்லாமலும் பொருள் தேடலும் பார்கோடு ஸ்கேனும் எப்போதும் இலவசம். {W} இணைத்தால் தினசரி இலக்கு உங்கள் செலவுக்கேற்ப மாறும்.
+
+விளம்பரமோ தரவு விற்பனையோ இல்லை. முதல் 30 நாட்கள் Pro பரிசு. பிறகும் தினமும் இலவச AI (வரம்புடன்); Plus, Pro சந்தா {S} வழியாக, எப்போதும் ரத்து செய்யலாம்.
+
+மதிப்புகள் தோராயமானவை, மருத்துவ ஆலோசனை அல்ல.
+
+செயலி இன்னும் தமிழில் இல்லை; ஆங்கிலம் மற்றும் பிற மொழிகளில் உள்ளது.
+@te
+TRECK: AI క్యాలరీ కౌంటర్
+వాయిస్, ఫోటో ఆహార డైరీ
+క్యాలరీ,డైట్,బరువు తగ్గడం,ప్రోటీన్,పోషణ,ఆహార డైరీ,ఉపవాసం,బార్‌కోడ్,calorie,kcal
+ప్రకటనలు లేకుండా క్యాలరీలు: చెప్పండి, రాయండి లేదా ఫోటో.
+
+ఉచిత, ప్రకటనలు లేని క్యాలరీ లెక్క. తిన్నది చెప్పండి, రాయండి లేదా ఫోటో తీయండి: AI పరిమాణం, క్యాలరీలు, మాక్రోలను అంచనా వేస్తుంది. అన్నీ సరిచేయవచ్చు.
+
+AI లేకుండా కూడా ఉత్పత్తి శోధన, బార్‌కోడ్ స్కాన్ ఎప్పుడూ ఉచితం. {W} కలిపితే రోజువారీ లక్ష్యం మీ ఖర్చుకు అనుగుణంగా మారుతుంది.
+
+ప్రకటనలు, డేటా అమ్మకం లేవు. మొదటి 30 రోజులు Pro బహుమతి. తర్వాత కూడా రోజూ ఉచిత AI (పరిమితం); Plus, Pro సభ్యత్వాలు {S} ద్వారా, ఎప్పుడైనా రద్దు చేయవచ్చు.
+
+విలువలు అంచనాలు మాత్రమే, వైద్య సలహా కాదు.
+
+యాప్ ఇంకా తెలుగులో లేదు; ఇంగ్లీష్ మరియు ఇతర భాషల్లో ఉంది.
+@ur
+TRECK: AI کیلوری کاؤنٹر
+آواز اور تصویر سے فوڈ ڈائری
+کیلوری,ڈائٹ,وزن کم,پروٹین,غذائیت,فوڈ ڈائری,روزہ,بارکوڈ,calorie,kcal
+اشتہارات کے بغیر کیلوریز گنیں: بولیں، لکھیں یا تصویر لیں۔
+
+مفت اور اشتہارات سے پاک کیلوری شمار۔ جو کھایا وہ بولیں، لکھیں یا تصویر لیں: AI مقدار، کیلوریز اور میکرو کا اندازہ لگاتا ہے۔ سب کچھ درست کیا جا سکتا ہے۔
+
+AI کے بغیر بھی پروڈکٹ تلاش اور بارکوڈ اسکین ہمیشہ مفت۔ {W} جوڑنے پر روزانہ ہدف آپ کے خرچ کے مطابق بدلتا ہے۔
+
+کوئی اشتہار یا ڈیٹا فروخت نہیں۔ پہلے 30 دن Pro تحفہ، ادائیگی کی تفصیل کے بغیر۔ بعد میں بھی ہر روز مفت AI (محدود)؛ Plus اور Pro سبسکرپشن {S} کے ذریعے، کبھی بھی منسوخ کریں۔
+
+اعداد اندازے ہیں، طبی مشورہ نہیں۔
+
+ایپ ابھی اردو میں نہیں؛ انگریزی اور دیگر زبانوں میں دستیاب ہے۔
+@af
+TRECK: KI-kalorieteller
+Kosdagboek met stem en foto
+-
+Tel kalorieë sonder advertensies: sê, tik of neem 'n foto.
+
+Tel kalorieë gratis en sonder advertensies. Sê, tik of fotografeer wat jy eet: KI skat porsies, kalorieë en makro's. Jy kan alles regmaak.
+
+Sonder KI: soek produkte of skandeer die strepieskode, altyd gratis. Met {W} volg jou dagdoel wat jy werklik verbrand.
+
+Geen advertensies of verkoop van data nie. Eerste 30 dae Pro gratis, daarna steeds elke dag gratis KI (beperk). Plus- en Pro-intekeninge via {S}, enige tyd kanselleerbaar.
+
+Waardes is skattings, nie mediese advies nie.
+
+Die app is nog nie in Afrikaans nie; wel in Engels en ander tale.
+@sq
+TRECK: Numërues kalorish AI
+Ditari i ushqimit me zë e foto
+-
+Numëro kaloritë pa reklama: thuaj, shkruaj ose fotografo.
+
+Numëro kaloritë falas dhe pa reklama. Thuaj, shkruaj ose fotografo çfarë ha: AI vlerëson porcionet, kaloritë dhe makrot. Mund të korrigjosh gjithçka.
+
+Pa AI: kërko produkte ose skano barkodin, gjithmonë falas. Me {W} objektivi ditor ndjek djegien reale.
+
+Pa reklama dhe pa shitje të dhënash. 30 ditët e para Pro falas, pastaj AI falas çdo ditë (e kufizuar). Abonimet Plus dhe Pro përmes {S}, anulohen kurdo.
+
+Vlerat janë përafrime, jo këshillë mjekësore.
+
+Aplikacioni nuk është ende në shqip; është në anglisht dhe gjuhë të tjera.
+@az
+TRECK: AI kalori sayğacı
+Səs və foto ilə qida gündəliyi
+-
+Reklamsız kalori sayın: deyin, yazın və ya şəkil çəkin.
+
+Kaloriləri pulsuz və reklamsız sayın. Yediyinizi deyin, yazın və ya şəklini çəkin: AI porsiyanı, kalorini və makroları təxmin edir. Hər şeyi düzəldə bilərsiniz.
+
+AI olmadan: məhsul axtarışı və barkod skaneri həmişə pulsuz. {W} ilə gündəlik hədəf real sərfiyyata uyğunlaşır.
+
+Reklam və məlumat satışı yoxdur. İlk 30 gün Pro hədiyyədir, sonra hər gün pulsuz AI (məhdud). Plus və Pro abunəlikləri {S} vasitəsilə, istənilən vaxt ləğv edilir.
+
+Dəyərlər təxminidir, tibbi məsləhət deyil.
+
+Tətbiq hələ Azərbaycan dilində deyil; ingilis və başqa dillərdədir.
+@eu
+TRECK: AI kaloria kontagailua
+Janari egunkaria ahotsez
+-
+Zenbatu kaloriak iragarkirik gabe: esan, idatzi edo argazkia.
+
+Zenbatu kaloriak doan eta iragarkirik gabe. Esan, idatzi edo argazkia atera: AIk anoak, kaloriak eta makroak kalkulatzen ditu. Dena zuzen dezakezu.
+
+AI gabe: bilatu produktuak edo eskaneatu barra-kodea, beti doan. {W} erabiliz, eguneko helburua benetako gastura egokitzen da.
+
+Iragarkirik eta datu-salmentarik ez. Lehen 30 egunak Pro doan; gero, egunero AI doan (mugatua). Plus eta Pro harpidetzak {S} bidez, noiznahi utz daitezke.
+
+Balioak estimazioak dira, ez aholku medikoa.
+
+Aplikazioa ez dago oraindik euskaraz; ingelesez eta beste hizkuntza batzuetan dago.
+@be
+TRECK: ШІ-лічыльнік калорый
+Дзённік ежы: голас і фота
+-
+Лічыце калорыі без рэкламы: скажыце, напішыце ці сфатаграфуйце.
+
+Бясплатны падлік калорый без рэкламы. Скажыце, напішыце ці сфатаграфуйце, што ясце: ШІ ацэніць порцыі, калорыі і БТВ. Усё можна выправіць.
+
+Без ШІ: пошук прадуктаў і сканер штрыхкодаў заўсёды бясплатныя. З {W} дзённая мэта ўлічвае рэальныя выдаткі.
+
+Без рэкламы і продажу даных. Першыя 30 дзён Pro ў падарунак, далей штодня бясплатны ШІ (з лімітам). Падпіскі Plus і Pro праз {S}, іх можна скасаваць.
+
+Значэнні прыблізныя і не з'яўляюцца медыцынскай парадай.
+
+Сама праграма пакуль не па-беларуску; яна даступная на англійскай і іншых мовах.
+@bg
+TRECK: AI брояч на калории
+Хранителен дневник с глас и фото
+-
+Бройте калории без реклами: кажете, напишете или снимайте.
+
+Безплатно броене на калории без реклами. Кажете, напишете или снимайте какво ядете: AI оценява порции, калории и макроси. Всичко може да се коригира.
+
+Без AI: търсене на продукти и баркод скенер, винаги безплатно. С {W} дневната цел следва реалния разход.
+
+Без реклами и продажба на данни. Първите 30 дни Pro са подарък, после всеки ден безплатен AI (с лимит). Абонаментите Plus и Pro са чрез {S} и могат да се прекратят.
+
+Стойностите са приблизителни и не са медицински съвет.
+
+Самото приложение още не е на български; достъпно е на английски и други езици.
+@et
+TRECK: AI kaloriloendur
+Toidupäevik hääle ja fotoga
+-
+Loe kaloreid reklaamideta: ütle, kirjuta või pildista.
+
+Loe kaloreid tasuta ja reklaamideta. Ütle, kirjuta või pildista, mida sööd: AI hindab portsjonid, kalorid ja makrod. Kõike saab parandada.
+
+Ilma AI-ta: tooteotsing ja vöötkoodi skanner, alati tasuta. {W} abil järgib päevaeesmärk tegelikku kulu.
+
+Ei reklaame ega andmete müüki. Esimesed 30 päeva Pro kingituseks, seejärel iga päev tasuta AI (piiranguga). Plus- ja Pro-tellimused {S} kaudu, tühistatavad igal ajal.
+
+Väärtused on hinnangud, mitte meditsiiniline nõu.
+
+Rakendus pole veel eesti keeles; saadaval inglise ja teistes keeltes.
+@fil
+TRECK: AI calorie counter
+Food diary gamit boses at litrato
+-
+Magbilang ng calories nang walang ads: sabihin o kunan.
+
+Libre at walang ads na pagbilang ng calories. Sabihin, i-type o kunan ng litrato ang kinain mo: tinatantya ng AI ang dami, calories at macros. Puwede mong itama ang lahat.
+
+Kahit walang AI: maghanap ng produkto o mag-scan ng barcode, laging libre. Sa {W}, sumusunod ang daily goal sa totoong nasusunog mo.
+
+Walang ads at hindi ibinebenta ang data. Libre ang Pro sa unang 30 araw, tapos may libreng AI pa rin araw-araw (may limit). Plus at Pro subscription sa {S}, puwedeng kanselahin.
+
+Tantiya lang ang mga halaga, hindi payong medikal.
+
+Wala pa sa Filipino ang app; nasa English at iba pang wika ito.
+@gl
+TRECK: Contador calorías IA
+Diario de comidas: voz e foto
+-
+Conta calorías sen anuncios: di, escribe ou fai unha foto.
+
+Conta calorías gratis e sen anuncios. Di, escribe ou fotografa o que comes: a IA estima racións, calorías e macros. Podes corrixilo todo.
+
+Sen IA: busca produtos ou escanea o código de barras, sempre gratis. Con {W}, o obxectivo diario segue o que gastas.
+
+Sen anuncios nin venda de datos. Os primeiros 30 días de Pro son un agasallo; despois, IA gratis cada día (limitada). Subscricións Plus e Pro mediante {S}, cancelables cando queiras.
+
+Os valores son estimacións, non consello médico.
+
+A aplicación aínda non está en galego; está en inglés e outros idiomas.
+@is
+TRECK: Kaloríuteljari með AI
+Matardagbók með rödd og mynd
+-
+Teldu kaloríur án auglýsinga: segðu, skrifaðu eða myndaðu.
+
+Ókeypis kaloríutalning án auglýsinga. Segðu, skrifaðu eða taktu mynd af matnum: gervigreind metur skammta, kaloríur og orkuefni. Allt má leiðrétta.
+
+Án gervigreindar: vöruleit og strikamerkjaskönnun, alltaf ókeypis. Með {W} fylgir dagsmarkmiðið raunverulegri brennslu.
+
+Engar auglýsingar og engin sala gagna. Fyrstu 30 dagana færðu Pro að gjöf, síðan ókeypis gervigreind daglega (takmörkuð). Plus og Pro áskriftir í gegnum {S}, hægt að segja upp.
+
+Gildin eru áætlanir, ekki læknisráð.
+
+Appið er ekki enn á íslensku; það er á ensku og fleiri tungumálum.
+@kk
+TRECK: AI калория санағышы
+Дауыс пен фото тағам күнделігі
+-
+Жарнамасыз калория санаңыз: айтыңыз, жазыңыз не суретке.
+
+Калорияны тегін және жарнамасыз санаңыз. Не жегеніңізді айтыңыз, жазыңыз немесе суретке түсіріңіз: AI порцияны, калорияны және макроларды бағалайды. Бәрін түзетуге болады.
+
+AI-сыз: өнім іздеу және штрих-код сканері әрқашан тегін. {W} арқылы күндік мақсат нақты шығынға бейімделеді.
+
+Жарнама да, дерек сату да жоқ. Алғашқы 30 күн Pro сыйлық, одан кейін күн сайын тегін AI (шектеулі). Plus пен Pro жазылымдары {S} арқылы, кез келген уақытта тоқтатылады.
+
+Мәндер болжамды, медициналық кеңес емес.
+
+Қолданба әзірге қазақ тілінде емес; ағылшын және басқа тілдерде бар.
+@lv
+TRECK: MI kaloriju skaitītājs
+Ēdienu dienasgrāmata ar balsi
+-
+Skaiti kalorijas bez reklāmām: pasaki, ieraksti vai nofotografē.
+
+Bezmaksas kaloriju skaitīšana bez reklāmām. Pasaki, ieraksti vai nofotografē, ko ēd: MI novērtē porcijas, kalorijas un makrouzturvielas. Visu var labot.
+
+Bez MI: produktu meklēšana un svītrkoda skeneris vienmēr bez maksas. Ar {W} dienas mērķis seko reālajam patēriņam.
+
+Nav reklāmu un datu pārdošanas. Pirmās 30 dienas Pro dāvanā, pēc tam katru dienu bezmaksas MI (ierobežoti). Plus un Pro abonementi caur {S}, atceļami jebkurā laikā.
+
+Vērtības ir aptuvenas, nevis medicīnisks padoms.
+
+Lietotne vēl nav latviešu valodā; tā ir angļu un citās valodās.
+@lt
+TRECK: DI kalorijų skaičiuoklė
+Maisto dienoraštis balsu ir foto
+-
+Skaičiuokite kalorijas be reklamų: pasakykite ar nufotografuokite.
+
+Nemokamas kalorijų skaičiavimas be reklamų. Pasakykite, įrašykite ar nufotografuokite, ką valgote: DI įvertina porcijas, kalorijas ir makroelementus. Viską galima taisyti.
+
+Be DI: produktų paieška ir brūkšninio kodo skaitytuvas visada nemokami. Su {W} dienos tikslas seka tikrąjį sunaudojimą.
+
+Jokių reklamų ir duomenų pardavimo. Pirmas 30 dienų Pro dovanų, vėliau kasdien nemokamas DI (ribotas). Plus ir Pro prenumeratos per {S}, atšaukiamos bet kada.
+
+Vertės apytikslės, tai ne medicininis patarimas.
+
+Programėlė dar nėra lietuvių kalba; ji yra anglų ir kitomis kalbomis.
+@mk
+TRECK: AI бројач на калории
+Дневник на храна: глас и фото
+-
+Бројте калории без реклами: кажете, напишете или сликајте.
+
+Бесплатно броење калории без реклами. Кажете, напишете или сликајте што јадете: AI проценува порции, калории и макроа. Сè може да се поправи.
+
+Без AI: пребарување производи и скенер на баркод, секогаш бесплатно. Со {W} дневната цел ја следи вистинската потрошувачка.
+
+Без реклами и продажба на податоци. Првите 30 дена Pro е подарок, потоа секој ден бесплатен AI (со ограничување). Претплати Plus и Pro преку {S}, може да се откажат.
+
+Вредностите се проценки, не медицински совет.
+
+Апликацијата сè уште не е на македонски; достапна е на англиски и други јазици.
+@fa
+TRECK: کالری‌شمار هوشمند
+دفترچه غذا با صدا و عکس
+-
+کالری بدون تبلیغ: بگویید، بنویسید یا عکس بگیرید.
+
+کالری‌شماری رایگان و بدون تبلیغ. بگویید، بنویسید یا از غذایتان عکس بگیرید: هوش مصنوعی مقدار، کالری و درشت‌مغذی‌ها را تخمین می‌زند. همه‌چیز قابل اصلاح است.
+
+بدون هوش مصنوعی: جست‌وجوی محصول و اسکن بارکد همیشه رایگان است. با {W} هدف روزانه با مصرف واقعی شما تنظیم می‌شود.
+
+بدون تبلیغ و فروش داده. ۳۰ روز اول Pro هدیه است، پس از آن هر روز هوش مصنوعی رایگان (محدود). اشتراک‌های Plus و Pro از طریق {S} و قابل لغو.
+
+مقادیر تخمینی است و توصیه پزشکی نیست.
+
+خود برنامه هنوز فارسی ندارد؛ به انگلیسی و زبان‌های دیگر در دسترس است.
+@sr
+TRECK: АИ бројач калорија
+Дневник исхране: глас и фото
+-
+Бројте калорије без реклама: реците, напишите или сликајте.
+
+Бесплатно бројање калорија без реклама. Реците, напишите или сликајте шта једете: АИ процењује порције, калорије и макронутријенте. Све можете исправити.
+
+Без АИ: претрага производа и скенер баркода, увек бесплатно. Уз {W} дневни циљ прати стварну потрошњу.
+
+Без реклама и продаје података. Првих 30 дана Pro на поклон, затим сваког дана бесплатан АИ (ограничено). Претплате Plus и Pro преко {S}, могу се отказати.
+
+Вредности су процене, а не медицински савет.
+
+Сама апликација још није на српском; доступна је на енглеском и другим језицима.
+@sw
+TRECK: Kihesabu kalori cha AI
+Shajara ya chakula kwa sauti
+-
+Hesabu kalori bila matangazo: sema, andika au piga picha.
+
+Hesabu kalori bure bila matangazo. Sema, andika au piga picha ya unachokula: AI inakadiria kiasi, kalori na virutubisho. Unaweza kurekebisha kila kitu.
+
+Bila AI: tafuta bidhaa au changanua msimbopau, bure kila wakati. Ukiunganisha {W}, lengo la siku linafuata unachochoma.
+
+Hakuna matangazo wala kuuza data. Siku 30 za kwanza Pro ni zawadi, kisha AI ya bure kila siku (kwa kikomo). Usajili wa Plus na Pro kupitia {S}, unaweza kughairi.
+
+Thamani ni makadirio, si ushauri wa kitabibu.
+
+Programu bado haiko kwa Kiswahili; inapatikana kwa Kiingereza na lugha nyingine.
