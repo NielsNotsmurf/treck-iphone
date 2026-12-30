@@ -1,0 +1,25 @@
+# Landen en winkeltalen in App Store en Play. Alleen handmatig.
+name: Wereldwijd
+on:
+  workflow_dispatch: # alleen handmatig; GEEN pull_request-triggers (publieke repo)
+    inputs:
+      mode: { description: 'Wat', type: choice, options: [check], default: check }
+permissions:
+  contents: read
+concurrency: { group: appstore, cancel-in-progress: false }
+jobs:
+  reach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: '22' }
+      - env:
+          ASC_KEY: '${{ secrets.ASC_KEY }}'
+          KEY_ID: '${{ secrets.ASC_KEY_ID }}'
+          ISSUER: '${{ secrets.ASC_ISSUER_ID }}'
+          PLAY_JSON: '${{ secrets.PLAY_JSON }}'
+          MODE: '${{ inputs.mode }}'
+        run: node scripts/wereld.mjs
